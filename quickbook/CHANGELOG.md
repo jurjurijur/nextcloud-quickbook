@@ -2,6 +2,13 @@
 
 The Nextcloud App Store shows the section of the released version.
 
+## 0.6.4 – 2026-12-01
+
+### Changed
+
+- Better German translations (formal and informal) for the one-time appointment
+  schedules form, contributed by @andreasmayerbw (#3, #4).
+
 ## 0.6.3 – 2026-11-22
 
 ### Added
