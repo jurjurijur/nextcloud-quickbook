@@ -179,14 +179,20 @@ class OneTimeService {
 		$row->setUserId($userId);
 		$row->setTimezone($dates->timezone->getName());
 		$row->setDates($dates->toJson());
+		// All or nothing: the form shows an error and is sent again, which must not leave a second schedule
 		try {
 			$this->mapper->insert($row);
 		} catch (\Throwable $e) {
-			// The Calendar schedule exists with the right window, only dates more than a week apart are not exact
 			$this->logger->error('Quick Booking created schedule ' . $schedule->id . ' but could not store its dates', ['app' => Application::APP_ID, 'exception' => $e]);
+			$this->undoCreate($schedule, null);
 			throw new TemporaryFailureException('Could not store the dates', 0, $e);
 		}
-		$this->saveRecipients($schedule, $recipients);
+		try {
+			$this->saveRecipients($schedule, $recipients);
+		} catch (TemporaryFailureException $e) {
+			$this->undoCreate($schedule, $row);
+			throw $e;
+		}
 		return $this->serialize($schedule, $dates, $recipients);
 	}
 
@@ -222,6 +228,28 @@ class OneTimeService {
 		$this->mapper->delete($row);
 		unset($this->datesByToken[$schedule->token]);
 		$this->recipients->deleteForToken($schedule->token);
+	}
+
+	/**
+	 * Removes a schedule that was just created but could not be completed. Best effort: what
+	 * stays behind is a normal schedule the user can see and delete.
+	 */
+	private function undoCreate(Schedule $schedule, ?OneTimeSchedule $row): void {
+		unset($this->datesByToken[$schedule->token]);
+		// Each step on its own: what failed before may fail again, the rest must still go.
+		// The schedule first, it is what a second try would double.
+		$steps = [
+			fn () => $this->calendar->deleteSchedule($schedule),
+			fn () => $row === null ? null : $this->mapper->delete($row),
+			fn () => $this->recipients->deleteForToken($schedule->token),
+		];
+		foreach ($steps as $step) {
+			try {
+				$step();
+			} catch (\Throwable $e) {
+				$this->logger->error('Quick Booking could not fully remove the incomplete schedule ' . $schedule->id, ['app' => Application::APP_ID, 'exception' => $e]);
+			}
+		}
 	}
 
 	/**

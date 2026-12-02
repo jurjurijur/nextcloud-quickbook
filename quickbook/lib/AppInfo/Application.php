@@ -8,6 +8,7 @@ use OCA\QuickBook\Calendar\ContractCheck;
 use OCA\QuickBook\Listener\BookingGuardListener;
 use OCA\QuickBook\Listener\CalendarPageListener;
 use OCA\QuickBook\Listener\ConfirmationCopyListener;
+use OCA\QuickBook\Listener\MailCopyListener;
 use OCA\QuickBook\Listener\UserDeletedListener;
 use OCA\QuickBook\Middleware\CalendarLinkMiddleware;
 use OCA\QuickBook\Notification\Notifier;
@@ -36,7 +37,7 @@ class Application extends App implements IBootstrap {
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
 		// CC and BCC of the booking confirmation email, also on the Calendar's own booking page
 		$context->registerEventListener(ContractCheck::BOOKED_EVENT, ConfirmationCopyListener::class);
-		$context->registerEventListener(BeforeMessageSent::class, ConfirmationCopyListener::class);
+		$context->registerEventListener(BeforeMessageSent::class, MailCopyListener::class);
 	}
 
 	public function boot(IBootContext $context): void {

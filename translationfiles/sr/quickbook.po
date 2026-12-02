@@ -32,7 +32,7 @@ msgstr "Слободни термини нису могли да се учита
 msgid "Sorry, this time was just taken. Please choose another time."
 msgstr "Нажалост, овај термин је управо заузет. Изаберите други термин."
 
-#: quickbook/js/booking.js:202 /work/quickbook/js/calendar-onetime.js:963
+#: quickbook/js/booking.js:202 quickbook/js/calendar-onetime.js:1023
 msgid "Please check your input."
 msgstr "Проверите унете податке."
 
@@ -48,7 +48,7 @@ msgstr "Направили сте превише резервација за к�
 msgid "Something went wrong while booking. Please try again."
 msgstr "Нешто је пошло наопако током резервације. Покушајте поново."
 
-#: quickbook/js/booking.js:217 /work/quickbook/js/calendar-onetime.js:972
+#: quickbook/js/booking.js:217 quickbook/js/calendar-onetime.js:1032
 msgid "Could not reach the server. Please check your connection and try again."
 msgstr "Сервер није доступан. Проверите везу и покушајте поново."
 
@@ -160,7 +160,7 @@ msgstr "Датум"
 msgid "Time"
 msgstr "Време"
 
-#: quickbook/js/booking.js:404 quickbook/js/calendar-onetime.js:1108
+#: quickbook/js/booking.js:404 quickbook/js/calendar-onetime.js:1168
 msgid "Location"
 msgstr "Локација"
 
@@ -240,11 +240,11 @@ msgstr "Једнократни распореди састанака"
 msgid "Actions"
 msgstr "Радње"
 
-#: quickbook/js/calendar-onetime.js:368 quickbook/js/calendar-onetime.js:1195
+#: quickbook/js/calendar-onetime.js:368 quickbook/js/calendar-onetime.js:1255
 msgid "Preview"
 msgstr "Претпреглед"
 
-#: quickbook/js/calendar-onetime.js:369 quickbook/js/calendar-onetime.js:1196
+#: quickbook/js/calendar-onetime.js:369 quickbook/js/calendar-onetime.js:1256
 msgid "Copy link"
 msgstr "Копирај линк"
 
@@ -277,7 +277,7 @@ msgid "Remove {calendar}"
 msgstr "Уклони {calendar}"
 
 #: quickbook/js/calendar-onetime.js:675
-#: quickbook/lib/Service/CopyRecipientsService.php:211
+#: quickbook/lib/Service/CopyRecipientsService.php:153
 msgid "You can enter at most %n address"
 msgid_plural "You can enter at most %n addresses"
 msgstr[0] "Можете да унесете највише %n адресу"
@@ -285,12 +285,12 @@ msgstr[1] "Можете да унесете највише %n адресе"
 msgstr[2] "Можете да унесете највише %n адреса"
 
 #: quickbook/js/calendar-onetime.js:679
-#: quickbook/lib/Service/CopyRecipientsService.php:48
+#: quickbook/lib/Service/CopyRecipientsService.php:46
 msgid "Please enter valid CC email addresses, separated by commas"
 msgstr "Унесите исправне и-мејл адресе у поље „Копија”, раздвојене зарезима"
 
 #: quickbook/js/calendar-onetime.js:680
-#: quickbook/lib/Service/CopyRecipientsService.php:49
+#: quickbook/lib/Service/CopyRecipientsService.php:47
 msgid "Please enter valid BCC email addresses, separated by commas"
 msgstr "Унесите исправне и-мејл адресе у поље „Скривена копија”, раздвојене зарезима"
 
@@ -310,158 +310,159 @@ msgstr "Копија"
 msgid "BCC"
 msgstr "Скривена копија"
 
-#: quickbook/js/calendar-onetime.js:809 quickbook/js/calendar-onetime.js:811
+#: quickbook/js/calendar-onetime.js:757 quickbook/js/calendar-onetime.js:826
+#: quickbook/js/calendar-onetime.js:828 quickbook/js/calendar-onetime.js:864
 msgid "The appointment schedule was saved, but its CC and BCC addresses were not."
 msgstr "Распоред састанка је сачуван, али његове адресе за копију и скривену копију нису."
 
-#: quickbook/js/calendar-onetime.js:862
+#: quickbook/js/calendar-onetime.js:922
 msgid "One-time appointment schedules could not be loaded. Please try again later."
 msgstr "Једнократни распореди састанака нису могли да се учитају. Молимо вас да касније покушате поново."
 
-#: quickbook/js/calendar-onetime.js:967
+#: quickbook/js/calendar-onetime.js:1027
 msgid "One-time appointment schedules are temporarily unavailable."
 msgstr "Једнократни распореди састанака привремено нису доступни."
 
-#: quickbook/js/calendar-onetime.js:969
+#: quickbook/js/calendar-onetime.js:1029
 msgid "Could not save. Please try again."
 msgstr "Чување није успело. Покушајте поново."
 
-#: quickbook/js/calendar-onetime.js:991
+#: quickbook/js/calendar-onetime.js:1051
 msgid "{count} slot"
 msgid_plural "{count} slots"
 msgstr[0] "{count} термин"
 msgstr[1] "{count} термина"
 msgstr[2] "{count} термина"
 
-#: quickbook/js/calendar-onetime.js:1002
+#: quickbook/js/calendar-onetime.js:1062
 msgid "Date {number}"
 msgstr "Датум {number}"
 
-#: quickbook/js/calendar-onetime.js:1006
+#: quickbook/js/calendar-onetime.js:1066
 msgid "{date}: from"
 msgstr "{date}: од"
 
-#: quickbook/js/calendar-onetime.js:1007
+#: quickbook/js/calendar-onetime.js:1067
 msgid "to"
 msgstr "до"
 
-#: quickbook/js/calendar-onetime.js:1008
+#: quickbook/js/calendar-onetime.js:1068
 msgid "{date}: to"
 msgstr "{date}: до"
 
-#: quickbook/js/calendar-onetime.js:1012
+#: quickbook/js/calendar-onetime.js:1072
 msgid "Delete {date}"
 msgstr "Обриши: {date}"
 
-#: quickbook/js/calendar-onetime.js:1031
+#: quickbook/js/calendar-onetime.js:1091
 msgid "Calendars to check for conflicts"
 msgstr "Календари у којима се проверавају конфликти"
 
-#: quickbook/js/calendar-onetime.js:1046
+#: quickbook/js/calendar-onetime.js:1106
 msgid "Booking calendar"
 msgstr "Календар резервација"
 
-#: quickbook/js/calendar-onetime.js:1102
+#: quickbook/js/calendar-onetime.js:1162
 msgid "Create one-time appointment schedule"
 msgstr "Креирај једнократни распоред састанка"
 
-#: quickbook/js/calendar-onetime.js:1102
+#: quickbook/js/calendar-onetime.js:1162
 msgid "Edit one-time appointment schedule"
 msgstr "Уреди једнократни распоред састанка"
 
-#: quickbook/js/calendar-onetime.js:1104
+#: quickbook/js/calendar-onetime.js:1164
 msgid "You need a calendar you can write to, to take appointments."
 msgstr "Да бисте примали резервације састанака, потребан вам је календар у који можете да уписујете."
 
-#: quickbook/js/calendar-onetime.js:1107
+#: quickbook/js/calendar-onetime.js:1167
 msgid "Appointment name"
 msgstr "Назив састанка"
 
-#: quickbook/js/calendar-onetime.js:1113
+#: quickbook/js/calendar-onetime.js:1173
 msgid "Create a Talk room"
 msgstr "Креирај Talk собу"
 
-#: quickbook/js/calendar-onetime.js:1122
+#: quickbook/js/calendar-onetime.js:1182
 msgid "A unique link will be generated for every booked appointment and sent via the confirmation email"
 msgstr "За сваки заказани састанак ће се креирати јединствени линк који ће се послати и-мејлом за потврду"
 
-#: quickbook/js/calendar-onetime.js:1126
+#: quickbook/js/calendar-onetime.js:1186
 msgid "Description"
 msgstr "Опис"
 
-#: quickbook/js/calendar-onetime.js:1130
+#: quickbook/js/calendar-onetime.js:1190
 msgid "Duration (minutes)"
 msgstr "Трајање (минути)"
 
-#: quickbook/js/calendar-onetime.js:1131
+#: quickbook/js/calendar-onetime.js:1191
 msgid "Increments"
 msgstr "Кораци"
 
-#: quickbook/js/calendar-onetime.js:1135
+#: quickbook/js/calendar-onetime.js:1195
 msgid "Visibility"
 msgstr "Видљивост"
 
-#: quickbook/js/calendar-onetime.js:1136
+#: quickbook/js/calendar-onetime.js:1196
 msgid "Public – shown on profile page"
 msgstr "Јавно – приказано на страници профила"
 
-#: quickbook/js/calendar-onetime.js:1137
+#: quickbook/js/calendar-onetime.js:1197
 msgid "Private – only accessible via link"
 msgstr "Приватно – доступно само преко линка"
 
-#: quickbook/js/calendar-onetime.js:1142
+#: quickbook/js/calendar-onetime.js:1202
 msgid "Booking dates"
 msgstr "Датуми за резервацију"
 
-#: quickbook/js/calendar-onetime.js:1143
+#: quickbook/js/calendar-onetime.js:1203
 msgid "Times are in {timezone}."
 msgstr "Времена су у временској зони {timezone}."
 
-#: quickbook/js/calendar-onetime.js:1149
+#: quickbook/js/calendar-onetime.js:1209
 msgid "Add date"
 msgstr "Додај датум"
 
-#: quickbook/js/calendar-onetime.js:1164
+#: quickbook/js/calendar-onetime.js:1224
 msgid "Planning restrictions"
 msgstr "Ограничења планирања"
 
-#: quickbook/js/calendar-onetime.js:1166
+#: quickbook/js/calendar-onetime.js:1226
 msgid "Buffer before the event"
 msgstr "Временски размак пре догађаја"
 
-#: quickbook/js/calendar-onetime.js:1167
+#: quickbook/js/calendar-onetime.js:1227
 msgid "Buffer after the event"
 msgstr "Временски размак након догађаја"
 
-#: quickbook/js/calendar-onetime.js:1170
+#: quickbook/js/calendar-onetime.js:1230
 msgid "Minimum time before next slot"
 msgstr "Минимално време пре следећег термина"
 
-#: quickbook/js/calendar-onetime.js:1171
+#: quickbook/js/calendar-onetime.js:1231
 msgid "Max slots per day"
 msgstr "Максимални број термина у дану"
 
-#: quickbook/js/calendar-onetime.js:1177
+#: quickbook/js/calendar-onetime.js:1237
 msgid "It seems a rate limit has been reached. Please try again later."
 msgstr "Изгледа да је достигнуто ограничење учесталости. Молимо вас да касније покушајте поново."
 
-#: quickbook/js/calendar-onetime.js:1182
+#: quickbook/js/calendar-onetime.js:1242
 msgid "Save"
 msgstr "Сачувај"
 
-#: quickbook/js/calendar-onetime.js:1182
+#: quickbook/js/calendar-onetime.js:1242
 msgid "Update"
 msgstr "Ажурирај"
 
-#: quickbook/js/calendar-onetime.js:1193
+#: quickbook/js/calendar-onetime.js:1253
 msgid "One-time appointment schedule successfully created"
 msgstr "Успешно је креиран једнократни распоред састанка"
 
-#: quickbook/js/calendar-onetime.js:1193
+#: quickbook/js/calendar-onetime.js:1253
 msgid "One-time appointment schedule successfully updated"
 msgstr "Успешно је ажуриран једнократни распоред састанка"
 
-#: quickbook/js/calendar-onetime.js:1205
+#: quickbook/js/calendar-onetime.js:1265
 msgid "Close"
 msgstr "Затвори"
 
@@ -517,54 +518,62 @@ msgstr "Претрага слободних термина"
 msgid "Booking storage"
 msgstr "Складиштење резервација"
 
-#: quickbook/lib/Health/HealthText.php:36
+#: quickbook/lib/Health/HealthText.php:30
+msgid "Confirmation email copies (CC and BCC)"
+msgstr "Копије и-мејла потврде (копија и скривена копија)"
+
+#: quickbook/lib/Health/HealthText.php:37
 msgid "Passed"
 msgstr "Успешно"
 
-#: quickbook/lib/Health/HealthText.php:37
+#: quickbook/lib/Health/HealthText.php:38
 msgid "Failed"
 msgstr "Неуспешно"
 
-#: quickbook/lib/Health/HealthText.php:38
+#: quickbook/lib/Health/HealthText.php:39
 msgid "Warning"
 msgstr "Упозорење"
 
-#: quickbook/lib/Health/HealthText.php:39
+#: quickbook/lib/Health/HealthText.php:40
 msgid "Skipped"
 msgstr "Прескочено"
 
-#: quickbook/lib/Health/HealthText.php:50
+#: quickbook/lib/Health/HealthText.php:51
 msgid "Booking page, booking API and Calendar link redirect load"
 msgstr "Страница за резервације, API за резервације и преусмеравање линка Календара се учитавају"
 
-#: quickbook/lib/Health/HealthText.php:51
+#: quickbook/lib/Health/HealthText.php:52
 msgid "The Calendar app is not enabled"
 msgstr "Апликација Календар није укључена"
 
-#: quickbook/lib/Health/HealthText.php:52
+#: quickbook/lib/Health/HealthText.php:53
 msgid "All classes, methods and fields found"
 msgstr "Пронађене су све класе, методе и поља"
 
-#: quickbook/lib/Health/HealthText.php:53
+#: quickbook/lib/Health/HealthText.php:54
 msgid "Can be created and edited"
 msgstr "Могу да се креирају и уређују"
 
-#: quickbook/lib/Health/HealthText.php:54
+#: quickbook/lib/Health/HealthText.php:55
 msgid "Booking service, schedule service and booking storage load"
 msgstr "Услуга резервација, услуга распореда и складиште резервација се учитавају"
 
-#: quickbook/lib/Health/HealthText.php:55
+#: quickbook/lib/Health/HealthText.php:56
 msgid "No appointment schedule exists yet"
 msgstr "Још не постоји ниједан распоред састанака"
 
-#: quickbook/lib/Health/HealthText.php:56
+#: quickbook/lib/Health/HealthText.php:57
 #, php-format
 msgid "Schedule \"%1$s\", free slots in the next 7 days: %2$s"
 msgstr "Распоред „%1$s“, слободни термини у наредних 7 дана: %2$s"
 
-#: quickbook/lib/Health/HealthText.php:57
+#: quickbook/lib/Health/HealthText.php:58
 msgid "Test booking stored and removed"
 msgstr "Пробна резервација сачувана и уклоњена"
+
+#: quickbook/lib/Health/HealthText.php:59
+msgid "Can be added to the confirmation email"
+msgstr "Могу да се додају у и-мејл потврде"
 
 #: quickbook/lib/Notification/Notifier.php:29
 #: quickbook/lib/Settings/AdminSection.php:24
@@ -606,56 +615,56 @@ msgstr "Унесите исправна времена"
 msgid "The end time must be after the start time"
 msgstr "Време завршетка мора бити после времена почетка"
 
-#: quickbook/lib/OneTime/OneTimeService.php:278
+#: quickbook/lib/OneTime/OneTimeService.php:306
 msgid "Please enter a name of at most 128 characters"
 msgstr "Унесите назив од највише 128 карактера"
 
-#: quickbook/lib/OneTime/OneTimeService.php:282
+#: quickbook/lib/OneTime/OneTimeService.php:310
 msgid "The location is too long"
 msgstr "Локација је предугачка"
 
-#: quickbook/lib/OneTime/OneTimeService.php:286
+#: quickbook/lib/OneTime/OneTimeService.php:314
 msgid "The description is too long"
 msgstr "Опис је предугачак"
 
-#: quickbook/lib/OneTime/OneTimeService.php:291
+#: quickbook/lib/OneTime/OneTimeService.php:319
 msgid "Please enter the duration in minutes"
 msgstr "Унесите трајање у минутима"
 
-#: quickbook/lib/OneTime/OneTimeService.php:293
+#: quickbook/lib/OneTime/OneTimeService.php:321
 msgid "Please choose the increments"
 msgstr "Изаберите кораке"
 
-#: quickbook/lib/OneTime/OneTimeService.php:294
+#: quickbook/lib/OneTime/OneTimeService.php:322
 msgid "Please choose the buffer before the event"
 msgstr "Изаберите временски размак пре догађаја"
 
-#: quickbook/lib/OneTime/OneTimeService.php:295
+#: quickbook/lib/OneTime/OneTimeService.php:323
 msgid "Please choose the buffer after the event"
 msgstr "Изаберите временски размак након догађаја"
 
-#: quickbook/lib/OneTime/OneTimeService.php:296
+#: quickbook/lib/OneTime/OneTimeService.php:324
 msgid "Please choose the minimum time before the next slot"
 msgstr "Изаберите минимално време пре следећег термина"
 
-#: quickbook/lib/OneTime/OneTimeService.php:299
+#: quickbook/lib/OneTime/OneTimeService.php:327
 msgid "Please enter the maximum number of slots per day, or leave it empty"
 msgstr "Унесите максимални број термина у дану или оставите поље празно"
 
-#: quickbook/lib/OneTime/OneTimeService.php:304
+#: quickbook/lib/OneTime/OneTimeService.php:332
 msgid "Please choose the visibility"
 msgstr "Изаберите видљивост"
 
-#: quickbook/lib/OneTime/OneTimeService.php:310
+#: quickbook/lib/OneTime/OneTimeService.php:338
 msgid "Please choose a booking calendar"
 msgstr "Изаберите календар резервација"
 
-#: quickbook/lib/OneTime/OneTimeService.php:314
-#: quickbook/lib/OneTime/OneTimeService.php:319
+#: quickbook/lib/OneTime/OneTimeService.php:342
+#: quickbook/lib/OneTime/OneTimeService.php:347
 msgid "Please choose the calendars to check for conflicts"
 msgstr "Изаберите календаре у којима се проверавају конфликти"
 
-#: quickbook/lib/OneTime/OneTimeService.php:328
+#: quickbook/lib/OneTime/OneTimeService.php:356
 msgid "Each time range must fit at least one appointment"
 msgstr "У сваки временски опсег мора да стане бар један састанак"
 

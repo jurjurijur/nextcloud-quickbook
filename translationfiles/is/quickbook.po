@@ -32,7 +32,7 @@ msgstr "Gat ekki sótt lausa tíma."
 msgid "Sorry, this time was just taken. Please choose another time."
 msgstr "Því miður var þessi tími að bókast rétt í þessu. Veldu annan tíma."
 
-#: quickbook/js/booking.js:202 /work/quickbook/js/calendar-onetime.js:963
+#: quickbook/js/booking.js:202 quickbook/js/calendar-onetime.js:1023
 msgid "Please check your input."
 msgstr "Yfirfarðu það sem þú slóst inn."
 
@@ -48,7 +48,7 @@ msgstr "Þú hefur gert of margar bókanir á stuttum tíma. Reyndu aftur síða
 msgid "Something went wrong while booking. Please try again."
 msgstr "Eitthvað fór úrskeiðis við bókunina. Reyndu aftur."
 
-#: quickbook/js/booking.js:217 /work/quickbook/js/calendar-onetime.js:972
+#: quickbook/js/booking.js:217 quickbook/js/calendar-onetime.js:1032
 msgid "Could not reach the server. Please check your connection and try again."
 msgstr "Náði ekki sambandi við þjóninn. Athugaðu tenginguna þína og reyndu aftur."
 
@@ -160,7 +160,7 @@ msgstr "Dagsetning"
 msgid "Time"
 msgstr "Tími"
 
-#: quickbook/js/booking.js:404 quickbook/js/calendar-onetime.js:1108
+#: quickbook/js/booking.js:404 quickbook/js/calendar-onetime.js:1168
 msgid "Location"
 msgstr "Staðsetning"
 
@@ -236,11 +236,11 @@ msgstr "Einskiptisdagskrá stefnumóta"
 msgid "Actions"
 msgstr "Aðgerðir"
 
-#: quickbook/js/calendar-onetime.js:368 quickbook/js/calendar-onetime.js:1195
+#: quickbook/js/calendar-onetime.js:368 quickbook/js/calendar-onetime.js:1255
 msgid "Preview"
 msgstr "Forskoðun"
 
-#: quickbook/js/calendar-onetime.js:369 quickbook/js/calendar-onetime.js:1196
+#: quickbook/js/calendar-onetime.js:369 quickbook/js/calendar-onetime.js:1256
 msgid "Copy link"
 msgstr "Afrita tengil"
 
@@ -273,19 +273,19 @@ msgid "Remove {calendar}"
 msgstr "Fjarlægja {calendar}"
 
 #: quickbook/js/calendar-onetime.js:675
-#: quickbook/lib/Service/CopyRecipientsService.php:211
+#: quickbook/lib/Service/CopyRecipientsService.php:153
 msgid "You can enter at most %n address"
 msgid_plural "You can enter at most %n addresses"
 msgstr[0] "Þú getur sett inn að hámarki %n netfang"
 msgstr[1] "Þú getur sett inn að hámarki %n netföng"
 
 #: quickbook/js/calendar-onetime.js:679
-#: quickbook/lib/Service/CopyRecipientsService.php:48
+#: quickbook/lib/Service/CopyRecipientsService.php:46
 msgid "Please enter valid CC email addresses, separated by commas"
 msgstr "Settu inn gild netföng í Afrit, aðskilin með kommum"
 
 #: quickbook/js/calendar-onetime.js:680
-#: quickbook/lib/Service/CopyRecipientsService.php:49
+#: quickbook/lib/Service/CopyRecipientsService.php:47
 msgid "Please enter valid BCC email addresses, separated by commas"
 msgstr "Settu inn gild netföng í Falið afrit, aðskilin með kommum"
 
@@ -305,157 +305,158 @@ msgstr "Afrit"
 msgid "BCC"
 msgstr "Falið afrit"
 
-#: quickbook/js/calendar-onetime.js:809 quickbook/js/calendar-onetime.js:811
+#: quickbook/js/calendar-onetime.js:757 quickbook/js/calendar-onetime.js:826
+#: quickbook/js/calendar-onetime.js:828 quickbook/js/calendar-onetime.js:864
 msgid "The appointment schedule was saved, but its CC and BCC addresses were not."
 msgstr "Dagskrá stefnumóta var vistuð, en netföng hennar í Afriti og Földu afriti ekki."
 
-#: quickbook/js/calendar-onetime.js:862
+#: quickbook/js/calendar-onetime.js:922
 msgid "One-time appointment schedules could not be loaded. Please try again later."
 msgstr "Ekki tókst að sækja einskiptisdagskrá stefnumóta. Reyndu aftur síðar."
 
-#: quickbook/js/calendar-onetime.js:967
+#: quickbook/js/calendar-onetime.js:1027
 msgid "One-time appointment schedules are temporarily unavailable."
 msgstr "Einskiptisdagskrá stefnumóta er ekki tiltæk í augnablikinu."
 
-#: quickbook/js/calendar-onetime.js:969
+#: quickbook/js/calendar-onetime.js:1029
 msgid "Could not save. Please try again."
 msgstr "Gat ekki vistað. Reyndu aftur."
 
-#: quickbook/js/calendar-onetime.js:991
+#: quickbook/js/calendar-onetime.js:1051
 msgid "{count} slot"
 msgid_plural "{count} slots"
 msgstr[0] "{count} tímahólf"
 msgstr[1] "{count} tímahólf"
 
-#: quickbook/js/calendar-onetime.js:1002
+#: quickbook/js/calendar-onetime.js:1062
 msgid "Date {number}"
 msgstr "Dagsetning {number}"
 
-#: quickbook/js/calendar-onetime.js:1006
+#: quickbook/js/calendar-onetime.js:1066
 msgid "{date}: from"
 msgstr "{date}: frá"
 
-#: quickbook/js/calendar-onetime.js:1007
+#: quickbook/js/calendar-onetime.js:1067
 msgid "to"
 msgstr "til"
 
-#: quickbook/js/calendar-onetime.js:1008
+#: quickbook/js/calendar-onetime.js:1068
 msgid "{date}: to"
 msgstr "{date}: til"
 
-#: quickbook/js/calendar-onetime.js:1012
+#: quickbook/js/calendar-onetime.js:1072
 msgid "Delete {date}"
 msgstr "Eyða {date}"
 
-#: quickbook/js/calendar-onetime.js:1031
+#: quickbook/js/calendar-onetime.js:1091
 msgid "Calendars to check for conflicts"
 msgstr "Dagatöl sem á að athuga með árekstra"
 
-#: quickbook/js/calendar-onetime.js:1046
+#: quickbook/js/calendar-onetime.js:1106
 msgid "Booking calendar"
 msgstr "Bókunardagatal"
 
-#: quickbook/js/calendar-onetime.js:1102
+#: quickbook/js/calendar-onetime.js:1162
 msgid "Create one-time appointment schedule"
 msgstr "Útbúa einskiptisdagskrá stefnumóta"
 
-#: quickbook/js/calendar-onetime.js:1102
+#: quickbook/js/calendar-onetime.js:1162
 msgid "Edit one-time appointment schedule"
 msgstr "Breyta einskiptisdagskrá stefnumóta"
 
-#: quickbook/js/calendar-onetime.js:1104
+#: quickbook/js/calendar-onetime.js:1164
 msgid "You need a calendar you can write to, to take appointments."
 msgstr "Þú þarft dagatal sem þú getur skrifað í til að geta tekið við stefnumótum."
 
-#: quickbook/js/calendar-onetime.js:1107
+#: quickbook/js/calendar-onetime.js:1167
 msgid "Appointment name"
 msgstr "Heiti stefnumóts"
 
-#: quickbook/js/calendar-onetime.js:1113
+#: quickbook/js/calendar-onetime.js:1173
 msgid "Create a Talk room"
 msgstr "Búa til spjallrás"
 
-#: quickbook/js/calendar-onetime.js:1122
+#: quickbook/js/calendar-onetime.js:1182
 msgid "A unique link will be generated for every booked appointment and sent via the confirmation email"
 msgstr "Einstakur tengill verður útbúinn fyrir hvert stefnumót og sendur í staðfestingarpóstinum"
 
-#: quickbook/js/calendar-onetime.js:1126
+#: quickbook/js/calendar-onetime.js:1186
 msgid "Description"
 msgstr "Lýsing"
 
-#: quickbook/js/calendar-onetime.js:1130
+#: quickbook/js/calendar-onetime.js:1190
 msgid "Duration (minutes)"
 msgstr "Tímalengd (mínútur)"
 
-#: quickbook/js/calendar-onetime.js:1131
+#: quickbook/js/calendar-onetime.js:1191
 msgid "Increments"
 msgstr "Þrep"
 
-#: quickbook/js/calendar-onetime.js:1135
+#: quickbook/js/calendar-onetime.js:1195
 msgid "Visibility"
 msgstr "Sýnileiki"
 
-#: quickbook/js/calendar-onetime.js:1136
+#: quickbook/js/calendar-onetime.js:1196
 msgid "Public – shown on profile page"
 msgstr "Opinbert – birt á notandasíðu"
 
-#: quickbook/js/calendar-onetime.js:1137
+#: quickbook/js/calendar-onetime.js:1197
 msgid "Private – only accessible via link"
 msgstr "Einka – eingöngu aðgengilegt í gegnum tengil"
 
-#: quickbook/js/calendar-onetime.js:1142
+#: quickbook/js/calendar-onetime.js:1202
 msgid "Booking dates"
 msgstr "Bókunardagar"
 
-#: quickbook/js/calendar-onetime.js:1143
+#: quickbook/js/calendar-onetime.js:1203
 msgid "Times are in {timezone}."
 msgstr "Tímar eru í {timezone}."
 
-#: quickbook/js/calendar-onetime.js:1149
+#: quickbook/js/calendar-onetime.js:1209
 msgid "Add date"
 msgstr "Bæta við dagsetningu"
 
-#: quickbook/js/calendar-onetime.js:1164
+#: quickbook/js/calendar-onetime.js:1224
 msgid "Planning restrictions"
 msgstr "Takmarkanir við áætlunargerð"
 
-#: quickbook/js/calendar-onetime.js:1166
+#: quickbook/js/calendar-onetime.js:1226
 msgid "Buffer before the event"
 msgstr "Hafa bil fyrir atburðinn"
 
-#: quickbook/js/calendar-onetime.js:1167
+#: quickbook/js/calendar-onetime.js:1227
 msgid "Buffer after the event"
 msgstr "Hafa bil eftir atburðinn"
 
-#: quickbook/js/calendar-onetime.js:1170
+#: quickbook/js/calendar-onetime.js:1230
 msgid "Minimum time before next slot"
 msgstr "Lágmarkstími á undan næsta tímahólfi"
 
-#: quickbook/js/calendar-onetime.js:1171
+#: quickbook/js/calendar-onetime.js:1231
 msgid "Max slots per day"
 msgstr "Hámarksfjöldi tímahólfa á dag"
 
-#: quickbook/js/calendar-onetime.js:1177
+#: quickbook/js/calendar-onetime.js:1237
 msgid "It seems a rate limit has been reached. Please try again later."
 msgstr "Það lítur út fyrir að takmörkum á bókunum hafi verið náð. Reyndu aftur síðar."
 
-#: quickbook/js/calendar-onetime.js:1182
+#: quickbook/js/calendar-onetime.js:1242
 msgid "Save"
 msgstr "Vista"
 
-#: quickbook/js/calendar-onetime.js:1182
+#: quickbook/js/calendar-onetime.js:1242
 msgid "Update"
 msgstr "Uppfæra"
 
-#: quickbook/js/calendar-onetime.js:1193
+#: quickbook/js/calendar-onetime.js:1253
 msgid "One-time appointment schedule successfully created"
 msgstr "Tókst að útbúa einskiptisdagskrá stefnumóta"
 
-#: quickbook/js/calendar-onetime.js:1193
+#: quickbook/js/calendar-onetime.js:1253
 msgid "One-time appointment schedule successfully updated"
 msgstr "Tókst að uppfæra einskiptisdagskrá stefnumóta"
 
-#: quickbook/js/calendar-onetime.js:1205
+#: quickbook/js/calendar-onetime.js:1265
 msgid "Close"
 msgstr "Loka"
 
@@ -511,54 +512,62 @@ msgstr "Uppfletting lausra tíma"
 msgid "Booking storage"
 msgstr "Geymsla bókana"
 
-#: quickbook/lib/Health/HealthText.php:36
+#: quickbook/lib/Health/HealthText.php:30
+msgid "Confirmation email copies (CC and BCC)"
+msgstr "Afrit af staðfestingarpósti (afrit og falið afrit)"
+
+#: quickbook/lib/Health/HealthText.php:37
 msgid "Passed"
 msgstr "Stóðst"
 
-#: quickbook/lib/Health/HealthText.php:37
+#: quickbook/lib/Health/HealthText.php:38
 msgid "Failed"
 msgstr "Mistókst"
 
-#: quickbook/lib/Health/HealthText.php:38
+#: quickbook/lib/Health/HealthText.php:39
 msgid "Warning"
 msgstr "Aðvörun"
 
-#: quickbook/lib/Health/HealthText.php:39
+#: quickbook/lib/Health/HealthText.php:40
 msgid "Skipped"
 msgstr "Sleppt"
 
-#: quickbook/lib/Health/HealthText.php:50
+#: quickbook/lib/Health/HealthText.php:51
 msgid "Booking page, booking API and Calendar link redirect load"
 msgstr "Bókunarsíða, bókunar-API og endurbeining Dagatal-tengilsins hlaðast"
 
-#: quickbook/lib/Health/HealthText.php:51
+#: quickbook/lib/Health/HealthText.php:52
 msgid "The Calendar app is not enabled"
 msgstr "Dagatal-forritið er ekki virkt"
 
-#: quickbook/lib/Health/HealthText.php:52
+#: quickbook/lib/Health/HealthText.php:53
 msgid "All classes, methods and fields found"
 msgstr "Allir klasar, aðferðir og reitir fundust"
 
-#: quickbook/lib/Health/HealthText.php:53
+#: quickbook/lib/Health/HealthText.php:54
 msgid "Can be created and edited"
 msgstr "Hægt að útbúa og breyta"
 
-#: quickbook/lib/Health/HealthText.php:54
+#: quickbook/lib/Health/HealthText.php:55
 msgid "Booking service, schedule service and booking storage load"
 msgstr "Bókunarþjónusta, dagskrárþjónusta og bókunargeymsla hlaðast"
 
-#: quickbook/lib/Health/HealthText.php:55
+#: quickbook/lib/Health/HealthText.php:56
 msgid "No appointment schedule exists yet"
 msgstr "Engin dagskrá stefnumóta er til ennþá"
 
-#: quickbook/lib/Health/HealthText.php:56
+#: quickbook/lib/Health/HealthText.php:57
 #, php-format
 msgid "Schedule \"%1$s\", free slots in the next 7 days: %2$s"
 msgstr "Dagskrá \"%1$s\", lausir tímar næstu 7 daga: %2$s"
 
-#: quickbook/lib/Health/HealthText.php:57
+#: quickbook/lib/Health/HealthText.php:58
 msgid "Test booking stored and removed"
 msgstr "Prufubókun vistuð og fjarlægð"
+
+#: quickbook/lib/Health/HealthText.php:59
+msgid "Can be added to the confirmation email"
+msgstr "Hægt að bæta við staðfestingarpóstinn"
 
 #: quickbook/lib/Notification/Notifier.php:29
 #: quickbook/lib/Settings/AdminSection.php:24
@@ -600,56 +609,56 @@ msgstr "Settu inn gilda tíma"
 msgid "The end time must be after the start time"
 msgstr "Lokatíminn verður að vera á eftir upphafstímanum"
 
-#: quickbook/lib/OneTime/OneTimeService.php:278
+#: quickbook/lib/OneTime/OneTimeService.php:306
 msgid "Please enter a name of at most 128 characters"
 msgstr "Settu inn heiti sem er í mesta lagi 128 stafir"
 
-#: quickbook/lib/OneTime/OneTimeService.php:282
+#: quickbook/lib/OneTime/OneTimeService.php:310
 msgid "The location is too long"
 msgstr "Staðsetningin er of löng"
 
-#: quickbook/lib/OneTime/OneTimeService.php:286
+#: quickbook/lib/OneTime/OneTimeService.php:314
 msgid "The description is too long"
 msgstr "Lýsingin er of löng"
 
-#: quickbook/lib/OneTime/OneTimeService.php:291
+#: quickbook/lib/OneTime/OneTimeService.php:319
 msgid "Please enter the duration in minutes"
 msgstr "Settu inn tímalengdina í mínútum"
 
-#: quickbook/lib/OneTime/OneTimeService.php:293
+#: quickbook/lib/OneTime/OneTimeService.php:321
 msgid "Please choose the increments"
 msgstr "Veldu þrepin"
 
-#: quickbook/lib/OneTime/OneTimeService.php:294
+#: quickbook/lib/OneTime/OneTimeService.php:322
 msgid "Please choose the buffer before the event"
 msgstr "Veldu bilið fyrir atburðinn"
 
-#: quickbook/lib/OneTime/OneTimeService.php:295
+#: quickbook/lib/OneTime/OneTimeService.php:323
 msgid "Please choose the buffer after the event"
 msgstr "Veldu bilið eftir atburðinn"
 
-#: quickbook/lib/OneTime/OneTimeService.php:296
+#: quickbook/lib/OneTime/OneTimeService.php:324
 msgid "Please choose the minimum time before the next slot"
 msgstr "Veldu lágmarkstíma á undan næsta tímahólfi"
 
-#: quickbook/lib/OneTime/OneTimeService.php:299
+#: quickbook/lib/OneTime/OneTimeService.php:327
 msgid "Please enter the maximum number of slots per day, or leave it empty"
 msgstr "Settu inn hámarksfjölda tímahólfa á dag, eða hafðu reitinn auðan"
 
-#: quickbook/lib/OneTime/OneTimeService.php:304
+#: quickbook/lib/OneTime/OneTimeService.php:332
 msgid "Please choose the visibility"
 msgstr "Veldu sýnileikann"
 
-#: quickbook/lib/OneTime/OneTimeService.php:310
+#: quickbook/lib/OneTime/OneTimeService.php:338
 msgid "Please choose a booking calendar"
 msgstr "Veldu bókunardagatal"
 
-#: quickbook/lib/OneTime/OneTimeService.php:314
-#: quickbook/lib/OneTime/OneTimeService.php:319
+#: quickbook/lib/OneTime/OneTimeService.php:342
+#: quickbook/lib/OneTime/OneTimeService.php:347
 msgid "Please choose the calendars to check for conflicts"
 msgstr "Veldu dagatölin sem á að athuga með árekstra"
 
-#: quickbook/lib/OneTime/OneTimeService.php:328
+#: quickbook/lib/OneTime/OneTimeService.php:356
 msgid "Each time range must fit at least one appointment"
 msgstr "Hvert tímabil verður að rúma að minnsta kosti eitt stefnumót"
 

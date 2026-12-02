@@ -12,6 +12,13 @@ The Nextcloud App Store shows the section of the released version.
   confirmation email sent to the person who books (CC visible to that person, BCC
   not). They are never shown on the booking page. Also works on the Calendar's own
   booking page.
+- Self-check: a new row "Confirmation email copies (CC and BCC)" warns when a
+  Nextcloud update makes these copies impossible. Bookings are not affected by it.
+
+### Fixed
+
+- Creating a one-time appointment schedule that could not be stored completely no
+  longer leaves a schedule behind, so trying again does not make a second one.
 
 ## 0.6.4 – 2026-12-01
 

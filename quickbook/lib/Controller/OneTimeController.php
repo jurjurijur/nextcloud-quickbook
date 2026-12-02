@@ -4,13 +4,8 @@ declare(strict_types=1);
 
 namespace OCA\QuickBook\Controller;
 
-use OCA\QuickBook\AppInfo\Application;
-use OCA\QuickBook\Exception\CalendarUnavailableException;
-use OCA\QuickBook\Exception\ScheduleNotFoundException;
-use OCA\QuickBook\Exception\ValidationException;
 use OCA\QuickBook\OneTime\OneTimeService;
 use OCP\App\IAppManager;
-use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -24,15 +19,15 @@ use Psr\Log\LoggerInterface;
  * JSON endpoints behind the "One-time appointment schedule" form in the Calendar app.
  * Each user only sees and changes their own schedules.
  */
-class OneTimeController extends Controller {
+class OneTimeController extends CalendarUserController {
 	public function __construct(
 		IRequest $request,
 		private OneTimeService $oneTime,
-		private IUserSession $userSession,
-		private IAppManager $appManager,
-		private LoggerInterface $logger,
+		IUserSession $userSession,
+		IAppManager $appManager,
+		LoggerInterface $logger,
 	) {
-		parent::__construct(Application::APP_ID, $request);
+		parent::__construct($request, $userSession, $appManager, $logger);
 	}
 
 	#[NoAdminRequired]
@@ -82,31 +77,5 @@ class OneTimeController extends Controller {
 			$input[$key] = $this->request->getParam($key);
 		}
 		return $input;
-	}
-
-	/**
-	 * @param callable(string): array<string, mixed> $action
-	 */
-	private function respond(callable $action, int $status = Http::STATUS_OK): JSONResponse {
-		$user = $this->userSession->getUser();
-		if ($user === null) {
-			return new JSONResponse(['error' => 'not_logged_in'], Http::STATUS_UNAUTHORIZED);
-		}
-		// The Calendar app can be limited to groups: its schedules are not for users outside them
-		if (!$this->appManager->isEnabledForUser('calendar', $user)) {
-			return new JSONResponse(['error' => 'unavailable'], Http::STATUS_FORBIDDEN);
-		}
-		try {
-			return new JSONResponse($action($user->getUID()), $status);
-		} catch (ValidationException $e) {
-			return new JSONResponse(['error' => 'invalid', 'field' => $e->getField(), 'message' => $e->getMessage()], Http::STATUS_UNPROCESSABLE_ENTITY);
-		} catch (ScheduleNotFoundException) {
-			return new JSONResponse(['error' => 'not_found'], Http::STATUS_NOT_FOUND);
-		} catch (CalendarUnavailableException) {
-			return new JSONResponse(['error' => 'unavailable'], Http::STATUS_SERVICE_UNAVAILABLE);
-		} catch (\Throwable $e) {
-			$this->logger->error('Quick Booking one-time schedule request failed', ['app' => Application::APP_ID, 'exception' => $e]);
-			return new JSONResponse(['error' => 'temporary'], Http::STATUS_INTERNAL_SERVER_ERROR);
-		}
 	}
 }

@@ -450,7 +450,7 @@
 		const schedule = token ? scheduleForToken(token) : null
 		if (!schedule) {
 			// A weekly schedule: the Calendar's own form opens, with the CC/BCC fields of this one
-			calendarFormContext = token ? { token, at: Date.now() } : null
+			calendarFormContext = token ? { token, duplicate: Boolean(isDuplicate), at: Date.now() } : null
 			return
 		}
 		event.preventDefault()
@@ -740,7 +740,7 @@
 	document.addEventListener('click', (event) => {
 		const target = event.target instanceof Element ? event.target : null
 		if (target?.closest(`${CALENDAR_LIST} .appointment-config-list__caption button`)) {
-			calendarFormContext = { token: null, at: Date.now() }
+			calendarFormContext = { token: null, duplicate: false, at: Date.now() }
 		}
 	}, true)
 
@@ -748,7 +748,14 @@
 	function syncCalendarForm() {
 		const form = [...document.querySelectorAll('.appointment-config-modal__form')].find((node) => !node.closest('.qb-modal'))
 		if (!form) {
+			const closed = calendarForm
 			calendarForm = null
+			// The Calendar shows its "saved" view in place of the form. When it saved in a way
+			// that was not seen here, the addresses were not saved with it: say so.
+			const savedView = [...document.querySelectorAll('.appointment-config-modal')].some((node) => !node.closest('.qb-modal'))
+			if (closed && savedView && !closed.saveSeen && closed.needsSave()) {
+				toast('error', t('quickbook', 'The appointment schedule was saved, but its CC and BCC addresses were not.'))
+			}
 			return
 		}
 		if (calendarForm?.form === form) {
@@ -778,7 +785,17 @@
 			},
 		})
 		form.append(fieldset)
-		calendarForm = { form, fieldset, values }
+		const initial = { ...values }
+		calendarForm = {
+			form,
+			fieldset,
+			values,
+			saveSeen: false,
+			// An edited schedule keeps its addresses unless they were changed; a new one has none yet
+			needsSave: () => (context.token && !context.duplicate
+				? values.cc !== initial.cc || values.bcc !== initial.bcc
+				: splitAddresses(values.cc).length + splitAddresses(values.bcc).length > 0),
+		}
 	}
 
 	// The Calendar's Save/Update button: check the addresses before the Calendar saves anything
@@ -812,43 +829,86 @@
 		}
 	}
 
+	/** Whether a request saves a schedule in the Calendar app: POST for a new one, PUT with its id for a change */
+	function isCalendarSave(method, url) {
+		try {
+			const match = /\/apps\/calendar\/v1\/appointment_configs(?:\/(\d+))?\/?$/.exec(new URL(String(url), window.location.href).pathname)
+			const verb = String(method || 'GET').toUpperCase()
+			return Boolean(match) && ((verb === 'POST' && !match[1]) || (verb === 'PUT' && Boolean(match[1])))
+		} catch (e) {
+			return false
+		}
+	}
+
 	/**
-	 * Watches the Calendar's own requests that save a schedule (it uses XMLHttpRequest), only to
-	 * learn the id of the schedule it saved. The requests themselves are not changed.
+	 * Called when the Calendar sends a save request. Returns what to do with its answer, or
+	 * null when the CC/BCC fields are not showing.
+	 */
+	function calendarSaveStarted() {
+		if (!calendarForm || !document.contains(calendarForm.fieldset)) {
+			return null
+		}
+		calendarForm.saveSeen = true
+		const values = { ...calendarForm.values }
+		return (status, readBody) => {
+			if (status < 200 || status >= 300) {
+				return
+			}
+			Promise.resolve().then(readBody).then((text) => {
+				const id = JSON.parse(text)?.data?.id
+				if (!Number.isInteger(id)) {
+					throw new Error('no schedule id')
+				}
+				return saveCalendarRecipients(id, values)
+			}).catch(() => {
+				toast('error', t('quickbook', 'The appointment schedule was saved, but its CC and BCC addresses were not.'))
+			})
+		}
+	}
+
+	/**
+	 * Watches the Calendar's own requests that save a schedule, only to learn the id of the
+	 * schedule it saved. The requests themselves are not changed. The Calendar uses
+	 * XMLHttpRequest today; fetch is watched too in case that changes.
 	 */
 	function watchCalendarSaves() {
-		const pattern = /\/apps\/calendar\/v1\/appointment_configs(?:\/(\d+))?\/?$/
 		const open = XMLHttpRequest.prototype.open
 		const send = XMLHttpRequest.prototype.send
 		XMLHttpRequest.prototype.open = function (method, url, ...rest) {
-			try {
-				const path = new URL(String(url), window.location.href).pathname
-				const match = pattern.exec(path)
-				const verb = String(method).toUpperCase()
-				this.qbCalendarSave = match && ((verb === 'POST' && !match[1]) || (verb === 'PUT' && match[1])) ? true : undefined
-			} catch (e) {
-				this.qbCalendarSave = undefined
-			}
+			this.qbCalendarSave = isCalendarSave(method, url)
 			return open.call(this, method, url, ...rest)
 		}
 		XMLHttpRequest.prototype.send = function (...args) {
-			if (this.qbCalendarSave && calendarForm && document.contains(calendarForm.fieldset)) {
-				const values = { ...calendarForm.values }
-				this.addEventListener('load', () => {
-					if (this.status < 200 || this.status >= 300) {
-						return
-					}
-					let id = null
-					try {
-						id = JSON.parse(this.responseText)?.data?.id ?? null
-					} catch (e) {
-					}
-					if (Number.isInteger(id)) {
-						saveCalendarRecipients(id, values)
-					}
-				})
+			try {
+				const done = this.qbCalendarSave ? calendarSaveStarted() : null
+				if (done) {
+					this.addEventListener('load', () => done(this.status, () => this.responseText))
+				}
+			} catch (e) {
+				// Never in the way of the Calendar's request
 			}
 			return send.apply(this, args)
+		}
+
+		const fetch = window.fetch
+		if (typeof fetch !== 'function') {
+			return
+		}
+		window.fetch = function (input, init) {
+			const result = fetch.apply(this, arguments)
+			try {
+				const isRequest = typeof Request === 'function' && input instanceof Request
+				const done = isCalendarSave(init?.method || (isRequest ? input.method : 'GET'), isRequest ? input.url : input)
+					? calendarSaveStarted()
+					: null
+				if (done) {
+					// A copy of the answer is read: the Calendar gets its own untouched
+					result.then((response) => done(response.status, () => response.clone().text())).catch(() => {})
+				}
+			} catch (e) {
+				// Never in the way of the Calendar's request
+			}
+			return result
 		}
 	}
 

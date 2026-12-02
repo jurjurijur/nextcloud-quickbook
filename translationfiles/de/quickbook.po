@@ -32,7 +32,7 @@ msgstr "Die freien Zeiten konnten nicht geladen werden."
 msgid "Sorry, this time was just taken. Please choose another time."
 msgstr "Diese Uhrzeit wurde leider gerade vergeben. Bitte wähle eine andere Uhrzeit."
 
-#: quickbook/js/booking.js:202 /work/quickbook/js/calendar-onetime.js:963
+#: quickbook/js/booking.js:202 quickbook/js/calendar-onetime.js:1023
 msgid "Please check your input."
 msgstr "Bitte überprüfe deine Eingaben."
 
@@ -48,7 +48,7 @@ msgstr "Du hast in kurzer Zeit zu viele Buchungen vorgenommen. Bitte versuche es
 msgid "Something went wrong while booking. Please try again."
 msgstr "Bei der Buchung ist etwas schiefgegangen. Bitte versuche es erneut."
 
-#: quickbook/js/booking.js:217 /work/quickbook/js/calendar-onetime.js:972
+#: quickbook/js/booking.js:217 quickbook/js/calendar-onetime.js:1032
 msgid "Could not reach the server. Please check your connection and try again."
 msgstr "Der Server konnte nicht erreicht werden. Bitte überprüfe deine Verbindung und versuche es erneut."
 
@@ -160,7 +160,7 @@ msgstr "Datum"
 msgid "Time"
 msgstr "Uhrzeit"
 
-#: quickbook/js/booking.js:404 quickbook/js/calendar-onetime.js:1108
+#: quickbook/js/booking.js:404 quickbook/js/calendar-onetime.js:1168
 msgid "Location"
 msgstr "Ort"
 
@@ -236,11 +236,11 @@ msgstr "Einmalige Terminpläne"
 msgid "Actions"
 msgstr "Aktionen"
 
-#: quickbook/js/calendar-onetime.js:368 quickbook/js/calendar-onetime.js:1195
+#: quickbook/js/calendar-onetime.js:368 quickbook/js/calendar-onetime.js:1255
 msgid "Preview"
 msgstr "Vorschau"
 
-#: quickbook/js/calendar-onetime.js:369 quickbook/js/calendar-onetime.js:1196
+#: quickbook/js/calendar-onetime.js:369 quickbook/js/calendar-onetime.js:1256
 msgid "Copy link"
 msgstr "Link kopieren"
 
@@ -273,19 +273,19 @@ msgid "Remove {calendar}"
 msgstr "{calendar} entfernen"
 
 #: quickbook/js/calendar-onetime.js:675
-#: quickbook/lib/Service/CopyRecipientsService.php:211
+#: quickbook/lib/Service/CopyRecipientsService.php:153
 msgid "You can enter at most %n address"
 msgid_plural "You can enter at most %n addresses"
 msgstr[0] "Du kannst höchstens %n Adresse eingeben"
 msgstr[1] "Du kannst höchstens %n Adressen eingeben"
 
 #: quickbook/js/calendar-onetime.js:679
-#: quickbook/lib/Service/CopyRecipientsService.php:48
+#: quickbook/lib/Service/CopyRecipientsService.php:46
 msgid "Please enter valid CC email addresses, separated by commas"
 msgstr "Bitte gib gültige E-Mail-Adressen für CC ein, getrennt durch Kommas"
 
 #: quickbook/js/calendar-onetime.js:680
-#: quickbook/lib/Service/CopyRecipientsService.php:49
+#: quickbook/lib/Service/CopyRecipientsService.php:47
 msgid "Please enter valid BCC email addresses, separated by commas"
 msgstr "Bitte gib gültige E-Mail-Adressen für BCC ein, getrennt durch Kommas"
 
@@ -305,157 +305,158 @@ msgstr "CC"
 msgid "BCC"
 msgstr "BCC"
 
-#: quickbook/js/calendar-onetime.js:809 quickbook/js/calendar-onetime.js:811
+#: quickbook/js/calendar-onetime.js:757 quickbook/js/calendar-onetime.js:826
+#: quickbook/js/calendar-onetime.js:828 quickbook/js/calendar-onetime.js:864
 msgid "The appointment schedule was saved, but its CC and BCC addresses were not."
 msgstr "Der Terminplan wurde gespeichert, seine CC- und BCC-Adressen jedoch nicht."
 
-#: quickbook/js/calendar-onetime.js:862
+#: quickbook/js/calendar-onetime.js:922
 msgid "One-time appointment schedules could not be loaded. Please try again later."
 msgstr "Einmalige Terminpläne konnten nicht geladen werden. Bitte versuche es später erneut."
 
-#: quickbook/js/calendar-onetime.js:967
+#: quickbook/js/calendar-onetime.js:1027
 msgid "One-time appointment schedules are temporarily unavailable."
 msgstr "Einmalige Terminpläne sind vorübergehend nicht verfügbar."
 
-#: quickbook/js/calendar-onetime.js:969
+#: quickbook/js/calendar-onetime.js:1029
 msgid "Could not save. Please try again."
 msgstr "Speichern fehlgeschlagen. Bitte versuche es erneut."
 
-#: quickbook/js/calendar-onetime.js:991
+#: quickbook/js/calendar-onetime.js:1051
 msgid "{count} slot"
 msgid_plural "{count} slots"
 msgstr[0] "{count} Zeitfenster"
 msgstr[1] "{count} Zeitfenster"
 
-#: quickbook/js/calendar-onetime.js:1002
+#: quickbook/js/calendar-onetime.js:1062
 msgid "Date {number}"
 msgstr "Datum {number}"
 
-#: quickbook/js/calendar-onetime.js:1006
+#: quickbook/js/calendar-onetime.js:1066
 msgid "{date}: from"
 msgstr "{date}: von"
 
-#: quickbook/js/calendar-onetime.js:1007
+#: quickbook/js/calendar-onetime.js:1067
 msgid "to"
 msgstr "bis"
 
-#: quickbook/js/calendar-onetime.js:1008
+#: quickbook/js/calendar-onetime.js:1068
 msgid "{date}: to"
 msgstr "{date}: bis"
 
-#: quickbook/js/calendar-onetime.js:1012
+#: quickbook/js/calendar-onetime.js:1072
 msgid "Delete {date}"
 msgstr "{date} löschen"
 
-#: quickbook/js/calendar-onetime.js:1031
+#: quickbook/js/calendar-onetime.js:1091
 msgid "Calendars to check for conflicts"
 msgstr "Kalender, die auf Konflikte überprüft werden sollen"
 
-#: quickbook/js/calendar-onetime.js:1046
+#: quickbook/js/calendar-onetime.js:1106
 msgid "Booking calendar"
 msgstr "Buchungskalender"
 
-#: quickbook/js/calendar-onetime.js:1102
+#: quickbook/js/calendar-onetime.js:1162
 msgid "Create one-time appointment schedule"
 msgstr "Einmaligen Terminplan erstellen"
 
-#: quickbook/js/calendar-onetime.js:1102
+#: quickbook/js/calendar-onetime.js:1162
 msgid "Edit one-time appointment schedule"
 msgstr "Einmaligen Terminplan bearbeiten"
 
-#: quickbook/js/calendar-onetime.js:1104
+#: quickbook/js/calendar-onetime.js:1164
 msgid "You need a calendar you can write to, to take appointments."
 msgstr "Um Termine anzunehmen, benötigst du einen Kalender mit Schreibzugriff."
 
-#: quickbook/js/calendar-onetime.js:1107
+#: quickbook/js/calendar-onetime.js:1167
 msgid "Appointment name"
 msgstr "Terminname"
 
-#: quickbook/js/calendar-onetime.js:1113
+#: quickbook/js/calendar-onetime.js:1173
 msgid "Create a Talk room"
 msgstr "Nextcloud-Talk-Raum erstellen"
 
-#: quickbook/js/calendar-onetime.js:1122
+#: quickbook/js/calendar-onetime.js:1182
 msgid "A unique link will be generated for every booked appointment and sent via the confirmation email"
 msgstr "Für jeden gebuchten Termin wird ein eigener Konferenzraum in Nextcloud Talk erstellt. Der Zugangslink wird mit der Bestätigungs-E-Mail versendet."
 
-#: quickbook/js/calendar-onetime.js:1126
+#: quickbook/js/calendar-onetime.js:1186
 msgid "Description"
 msgstr "Beschreibung"
 
-#: quickbook/js/calendar-onetime.js:1130
+#: quickbook/js/calendar-onetime.js:1190
 msgid "Duration (minutes)"
 msgstr "Dauer eines Termins (Minuten)"
 
-#: quickbook/js/calendar-onetime.js:1131
+#: quickbook/js/calendar-onetime.js:1191
 msgid "Increments"
 msgstr "Abstand zwischen möglichen Startzeiten"
 
-#: quickbook/js/calendar-onetime.js:1135
+#: quickbook/js/calendar-onetime.js:1195
 msgid "Visibility"
 msgstr "Sichtbarkeit"
 
-#: quickbook/js/calendar-onetime.js:1136
+#: quickbook/js/calendar-onetime.js:1196
 msgid "Public – shown on profile page"
 msgstr "Öffentlich – wird auf der Profilseite angezeigt und ist über einen Link erreichbar"
 
-#: quickbook/js/calendar-onetime.js:1137
+#: quickbook/js/calendar-onetime.js:1197
 msgid "Private – only accessible via link"
 msgstr "Privat – nur über einen Link erreichbar"
 
-#: quickbook/js/calendar-onetime.js:1142
+#: quickbook/js/calendar-onetime.js:1202
 msgid "Booking dates"
 msgstr "Buchungstage"
 
-#: quickbook/js/calendar-onetime.js:1143
+#: quickbook/js/calendar-onetime.js:1203
 msgid "Times are in {timezone}."
 msgstr "Die Zeiten gelten in {timezone}."
 
-#: quickbook/js/calendar-onetime.js:1149
+#: quickbook/js/calendar-onetime.js:1209
 msgid "Add date"
 msgstr "Datum hinzufügen"
 
-#: quickbook/js/calendar-onetime.js:1164
+#: quickbook/js/calendar-onetime.js:1224
 msgid "Planning restrictions"
 msgstr "Planungsbeschränkungen"
 
-#: quickbook/js/calendar-onetime.js:1166
+#: quickbook/js/calendar-onetime.js:1226
 msgid "Buffer before the event"
 msgstr "Puffer vor dem Termin"
 
-#: quickbook/js/calendar-onetime.js:1167
+#: quickbook/js/calendar-onetime.js:1227
 msgid "Buffer after the event"
 msgstr "Puffer nach dem Termin"
 
-#: quickbook/js/calendar-onetime.js:1170
+#: quickbook/js/calendar-onetime.js:1230
 msgid "Minimum time before next slot"
 msgstr "Mindestvorlaufzeit für Buchungen"
 
-#: quickbook/js/calendar-onetime.js:1171
+#: quickbook/js/calendar-onetime.js:1231
 msgid "Max slots per day"
 msgstr "Maximale Zeitfenster pro Tag"
 
-#: quickbook/js/calendar-onetime.js:1177
+#: quickbook/js/calendar-onetime.js:1237
 msgid "It seems a rate limit has been reached. Please try again later."
 msgstr "Es scheint, dass ein Limit erreicht wurde. Bitte später noch einmal versuchen."
 
-#: quickbook/js/calendar-onetime.js:1182
+#: quickbook/js/calendar-onetime.js:1242
 msgid "Save"
 msgstr "Speichern"
 
-#: quickbook/js/calendar-onetime.js:1182
+#: quickbook/js/calendar-onetime.js:1242
 msgid "Update"
 msgstr "Aktualisieren"
 
-#: quickbook/js/calendar-onetime.js:1193
+#: quickbook/js/calendar-onetime.js:1253
 msgid "One-time appointment schedule successfully created"
 msgstr "Einmaliger Terminplan wurde erstellt"
 
-#: quickbook/js/calendar-onetime.js:1193
+#: quickbook/js/calendar-onetime.js:1253
 msgid "One-time appointment schedule successfully updated"
 msgstr "Einmaliger Terminplan wurde aktualisiert"
 
-#: quickbook/js/calendar-onetime.js:1205
+#: quickbook/js/calendar-onetime.js:1265
 msgid "Close"
 msgstr "Schließen"
 
@@ -511,54 +512,62 @@ msgstr "Abfrage freier Zeiten"
 msgid "Booking storage"
 msgstr "Speicherung von Buchungen"
 
-#: quickbook/lib/Health/HealthText.php:36
+#: quickbook/lib/Health/HealthText.php:30
+msgid "Confirmation email copies (CC and BCC)"
+msgstr "Kopien der Bestätigungs-E-Mail (CC und BCC)"
+
+#: quickbook/lib/Health/HealthText.php:37
 msgid "Passed"
 msgstr "Bestanden"
 
-#: quickbook/lib/Health/HealthText.php:37
+#: quickbook/lib/Health/HealthText.php:38
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
-#: quickbook/lib/Health/HealthText.php:38
+#: quickbook/lib/Health/HealthText.php:39
 msgid "Warning"
 msgstr "Warnung"
 
-#: quickbook/lib/Health/HealthText.php:39
+#: quickbook/lib/Health/HealthText.php:40
 msgid "Skipped"
 msgstr "Übersprungen"
 
-#: quickbook/lib/Health/HealthText.php:50
+#: quickbook/lib/Health/HealthText.php:51
 msgid "Booking page, booking API and Calendar link redirect load"
 msgstr "Buchungsseite, Buchungs-API und Weiterleitung des Kalender-Links werden geladen"
 
-#: quickbook/lib/Health/HealthText.php:51
+#: quickbook/lib/Health/HealthText.php:52
 msgid "The Calendar app is not enabled"
 msgstr "Die Kalender-App ist nicht aktiviert"
 
-#: quickbook/lib/Health/HealthText.php:52
+#: quickbook/lib/Health/HealthText.php:53
 msgid "All classes, methods and fields found"
 msgstr "Alle Klassen, Methoden und Felder gefunden"
 
-#: quickbook/lib/Health/HealthText.php:53
+#: quickbook/lib/Health/HealthText.php:54
 msgid "Can be created and edited"
 msgstr "Können erstellt und bearbeitet werden"
 
-#: quickbook/lib/Health/HealthText.php:54
+#: quickbook/lib/Health/HealthText.php:55
 msgid "Booking service, schedule service and booking storage load"
 msgstr "Buchungsdienst, Terminplandienst und Buchungsspeicher werden geladen"
 
-#: quickbook/lib/Health/HealthText.php:55
+#: quickbook/lib/Health/HealthText.php:56
 msgid "No appointment schedule exists yet"
 msgstr "Es gibt noch keinen Terminplan"
 
-#: quickbook/lib/Health/HealthText.php:56
+#: quickbook/lib/Health/HealthText.php:57
 #, php-format
 msgid "Schedule \"%1$s\", free slots in the next 7 days: %2$s"
 msgstr "Terminplan \"%1$s\", freie Zeiten in den nächsten 7 Tagen: %2$s"
 
-#: quickbook/lib/Health/HealthText.php:57
+#: quickbook/lib/Health/HealthText.php:58
 msgid "Test booking stored and removed"
 msgstr "Testbuchung gespeichert und entfernt"
+
+#: quickbook/lib/Health/HealthText.php:59
+msgid "Can be added to the confirmation email"
+msgstr "Können der Bestätigungs-E-Mail hinzugefügt werden"
 
 #: quickbook/lib/Notification/Notifier.php:29
 #: quickbook/lib/Settings/AdminSection.php:24
@@ -600,56 +609,56 @@ msgstr "Bitte gib gültige Uhrzeiten ein"
 msgid "The end time must be after the start time"
 msgstr "Die Endzeit muss nach der Startzeit liegen"
 
-#: quickbook/lib/OneTime/OneTimeService.php:278
+#: quickbook/lib/OneTime/OneTimeService.php:306
 msgid "Please enter a name of at most 128 characters"
 msgstr "Bitte gib einen Namen mit höchstens 128 Zeichen ein"
 
-#: quickbook/lib/OneTime/OneTimeService.php:282
+#: quickbook/lib/OneTime/OneTimeService.php:310
 msgid "The location is too long"
 msgstr "Der Ort ist zu lang"
 
-#: quickbook/lib/OneTime/OneTimeService.php:286
+#: quickbook/lib/OneTime/OneTimeService.php:314
 msgid "The description is too long"
 msgstr "Die Beschreibung ist zu lang"
 
-#: quickbook/lib/OneTime/OneTimeService.php:291
+#: quickbook/lib/OneTime/OneTimeService.php:319
 msgid "Please enter the duration in minutes"
 msgstr "Bitte gib die Dauer in Minuten ein"
 
-#: quickbook/lib/OneTime/OneTimeService.php:293
+#: quickbook/lib/OneTime/OneTimeService.php:321
 msgid "Please choose the increments"
 msgstr "Bitte wähle den Abstand zwischen möglichen Startzeiten"
 
-#: quickbook/lib/OneTime/OneTimeService.php:294
+#: quickbook/lib/OneTime/OneTimeService.php:322
 msgid "Please choose the buffer before the event"
 msgstr "Bitte wähle den Puffer vor dem Termin"
 
-#: quickbook/lib/OneTime/OneTimeService.php:295
+#: quickbook/lib/OneTime/OneTimeService.php:323
 msgid "Please choose the buffer after the event"
 msgstr "Bitte wähle den Puffer nach dem Termin"
 
-#: quickbook/lib/OneTime/OneTimeService.php:296
+#: quickbook/lib/OneTime/OneTimeService.php:324
 msgid "Please choose the minimum time before the next slot"
 msgstr "Bitte wähle die Mindestvorlaufzeit für Buchungen"
 
-#: quickbook/lib/OneTime/OneTimeService.php:299
+#: quickbook/lib/OneTime/OneTimeService.php:327
 msgid "Please enter the maximum number of slots per day, or leave it empty"
 msgstr "Bitte gib die maximale Anzahl der Zeitfenster pro Tag ein oder lasse das Feld leer"
 
-#: quickbook/lib/OneTime/OneTimeService.php:304
+#: quickbook/lib/OneTime/OneTimeService.php:332
 msgid "Please choose the visibility"
 msgstr "Bitte wähle die Sichtbarkeit"
 
-#: quickbook/lib/OneTime/OneTimeService.php:310
+#: quickbook/lib/OneTime/OneTimeService.php:338
 msgid "Please choose a booking calendar"
 msgstr "Bitte wähle einen Buchungskalender"
 
-#: quickbook/lib/OneTime/OneTimeService.php:314
-#: quickbook/lib/OneTime/OneTimeService.php:319
+#: quickbook/lib/OneTime/OneTimeService.php:342
+#: quickbook/lib/OneTime/OneTimeService.php:347
 msgid "Please choose the calendars to check for conflicts"
 msgstr "Bitte wähle die Kalender, die auf Konflikte überprüft werden sollen"
 
-#: quickbook/lib/OneTime/OneTimeService.php:328
+#: quickbook/lib/OneTime/OneTimeService.php:356
 msgid "Each time range must fit at least one appointment"
 msgstr "In jeden Zeitraum muss mindestens ein Termin passen"
 

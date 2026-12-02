@@ -9,16 +9,16 @@ use OCA\QuickBook\Calendar\CalendarBridge;
 use OCA\QuickBook\Service\CopyRecipientsService;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
-use OCP\Mail\Events\BeforeMessageSent;
 use Psr\Log\LoggerInterface;
 
 /**
- * Sends the booking confirmation email also to the schedule's CC and BCC addresses:
- * notes the booking when the Calendar confirms it, then adds the addresses to the Calendar's
- * email to the person who booked. Covers Quick Booking and the Calendar's own booking page.
+ * Sends the booking confirmation email also to the schedule's CC and BCC addresses: notes
+ * the booking when the Calendar confirms it; {@see MailCopyListener} then adds the addresses
+ * to the Calendar's email to the person who booked. Covers Quick Booking and the Calendar's
+ * own booking page.
  *
- * Runs inside the Calendar's booking and Nextcloud's mail code: anything unexpected only
- * means no copy, never a failed booking or email.
+ * Runs inside the Calendar's booking code: anything unexpected only means no copy, never a
+ * failed booking.
  *
  * @template-implements IEventListener<Event>
  */
@@ -32,10 +32,6 @@ class ConfirmationCopyListener implements IEventListener {
 
 	public function handle(Event $event): void {
 		try {
-			if ($event instanceof BeforeMessageSent) {
-				$this->recipients->addToMessage($event->getMessage());
-				return;
-			}
 			$booking = $this->calendar->bookingFromEvent($event);
 			if ($booking !== null && $booking['email'] !== null) {
 				$this->recipients->bookingStarted($booking['token'], $booking['email']);

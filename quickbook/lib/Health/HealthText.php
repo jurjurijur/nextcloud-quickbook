@@ -27,6 +27,7 @@ final class HealthText {
 			'fallback' => $l->t('Standard booking page (fallback)'),
 			'slots' => $l->t('Slot lookup'),
 			'storage' => $l->t('Booking storage'),
+			'copies' => $l->t('Confirmation email copies (CC and BCC)'),
 			default => (string)($row['name'] ?? ''),
 		};
 	}
@@ -55,6 +56,7 @@ final class HealthText {
 			'no_schedule' => $l->t('No appointment schedule exists yet'),
 			'free_slots' => $l->t('Schedule "%1$s", free slots in the next 7 days: %2$s', [$args[0] ?? '', $args[1] ?? '']),
 			'storage_works' => $l->t('Test booking stored and removed'),
+			'copies_usable' => $l->t('Can be added to the confirmation email'),
 			default => (string)($row['detail'] ?? ''),
 		};
 	}

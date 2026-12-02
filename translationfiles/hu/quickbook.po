@@ -32,7 +32,7 @@ msgstr "Nem sikerült betölteni a szabad időpontokat."
 msgid "Sorry, this time was just taken. Please choose another time."
 msgstr "Sajnos ezt az időpontot épp most foglalták le. Válasszon másik időpontot."
 
-#: quickbook/js/booking.js:202 /work/quickbook/js/calendar-onetime.js:963
+#: quickbook/js/booking.js:202 quickbook/js/calendar-onetime.js:1023
 msgid "Please check your input."
 msgstr "Ellenőrizze a megadott adatokat."
 
@@ -48,7 +48,7 @@ msgstr "Rövid időn belül túl sok foglalást adott le. Próbálja újra kés�
 msgid "Something went wrong while booking. Please try again."
 msgstr "Hiba történt a foglalás során. Próbálja újra."
 
-#: quickbook/js/booking.js:217 /work/quickbook/js/calendar-onetime.js:972
+#: quickbook/js/booking.js:217 quickbook/js/calendar-onetime.js:1032
 msgid "Could not reach the server. Please check your connection and try again."
 msgstr "Nem sikerült elérni a kiszolgálót. Ellenőrizze a kapcsolatot, és próbálja újra."
 
@@ -160,7 +160,7 @@ msgstr "Dátum"
 msgid "Time"
 msgstr "Idő"
 
-#: quickbook/js/booking.js:404 quickbook/js/calendar-onetime.js:1108
+#: quickbook/js/booking.js:404 quickbook/js/calendar-onetime.js:1168
 msgid "Location"
 msgstr "Hely"
 
@@ -236,11 +236,11 @@ msgstr "Egyszeri találkozóütemezések"
 msgid "Actions"
 msgstr "Műveletek"
 
-#: quickbook/js/calendar-onetime.js:368 quickbook/js/calendar-onetime.js:1195
+#: quickbook/js/calendar-onetime.js:368 quickbook/js/calendar-onetime.js:1255
 msgid "Preview"
 msgstr "Előnézet"
 
-#: quickbook/js/calendar-onetime.js:369 quickbook/js/calendar-onetime.js:1196
+#: quickbook/js/calendar-onetime.js:369 quickbook/js/calendar-onetime.js:1256
 msgid "Copy link"
 msgstr "Hivatkozás másolása"
 
@@ -273,19 +273,19 @@ msgid "Remove {calendar}"
 msgstr "{calendar} eltávolítása"
 
 #: quickbook/js/calendar-onetime.js:675
-#: quickbook/lib/Service/CopyRecipientsService.php:211
+#: quickbook/lib/Service/CopyRecipientsService.php:153
 msgid "You can enter at most %n address"
 msgid_plural "You can enter at most %n addresses"
 msgstr[0] "Legfeljebb %n címet adhat meg"
 msgstr[1] "Legfeljebb %n címet adhat meg"
 
 #: quickbook/js/calendar-onetime.js:679
-#: quickbook/lib/Service/CopyRecipientsService.php:48
+#: quickbook/lib/Service/CopyRecipientsService.php:46
 msgid "Please enter valid CC email addresses, separated by commas"
 msgstr "Adjon meg érvényes e-mail-címeket a Másolat mezőben, vesszővel elválasztva"
 
 #: quickbook/js/calendar-onetime.js:680
-#: quickbook/lib/Service/CopyRecipientsService.php:49
+#: quickbook/lib/Service/CopyRecipientsService.php:47
 msgid "Please enter valid BCC email addresses, separated by commas"
 msgstr "Adjon meg érvényes e-mail-címeket a Titkos másolat mezőben, vesszővel elválasztva"
 
@@ -305,157 +305,158 @@ msgstr "Másolat"
 msgid "BCC"
 msgstr "Titkos másolat"
 
-#: quickbook/js/calendar-onetime.js:809 quickbook/js/calendar-onetime.js:811
+#: quickbook/js/calendar-onetime.js:757 quickbook/js/calendar-onetime.js:826
+#: quickbook/js/calendar-onetime.js:828 quickbook/js/calendar-onetime.js:864
 msgid "The appointment schedule was saved, but its CC and BCC addresses were not."
 msgstr "A találkozóütemezés mentve, de a másolat és titkos másolat címei nem."
 
-#: quickbook/js/calendar-onetime.js:862
+#: quickbook/js/calendar-onetime.js:922
 msgid "One-time appointment schedules could not be loaded. Please try again later."
 msgstr "Az egyszeri találkozóütemezéseket nem sikerült betölteni. Próbálja újra később."
 
-#: quickbook/js/calendar-onetime.js:967
+#: quickbook/js/calendar-onetime.js:1027
 msgid "One-time appointment schedules are temporarily unavailable."
 msgstr "Az egyszeri találkozóütemezések átmenetileg nem érhetők el."
 
-#: quickbook/js/calendar-onetime.js:969
+#: quickbook/js/calendar-onetime.js:1029
 msgid "Could not save. Please try again."
 msgstr "Nem sikerült menteni. Próbálja újra."
 
-#: quickbook/js/calendar-onetime.js:991
+#: quickbook/js/calendar-onetime.js:1051
 msgid "{count} slot"
 msgid_plural "{count} slots"
 msgstr[0] "{count} idősáv"
 msgstr[1] "{count} idősáv"
 
-#: quickbook/js/calendar-onetime.js:1002
+#: quickbook/js/calendar-onetime.js:1062
 msgid "Date {number}"
 msgstr "{number}. dátum"
 
-#: quickbook/js/calendar-onetime.js:1006
+#: quickbook/js/calendar-onetime.js:1066
 msgid "{date}: from"
 msgstr "{date}: kezdete"
 
-#: quickbook/js/calendar-onetime.js:1007
+#: quickbook/js/calendar-onetime.js:1067
 msgid "to"
 msgstr "–"
 
-#: quickbook/js/calendar-onetime.js:1008
+#: quickbook/js/calendar-onetime.js:1068
 msgid "{date}: to"
 msgstr "{date}: vége"
 
-#: quickbook/js/calendar-onetime.js:1012
+#: quickbook/js/calendar-onetime.js:1072
 msgid "Delete {date}"
 msgstr "{date} törlése"
 
-#: quickbook/js/calendar-onetime.js:1031
+#: quickbook/js/calendar-onetime.js:1091
 msgid "Calendars to check for conflicts"
 msgstr "Naptárak az ütközés-ellenőrzéshez"
 
-#: quickbook/js/calendar-onetime.js:1046
+#: quickbook/js/calendar-onetime.js:1106
 msgid "Booking calendar"
 msgstr "Foglalási naptár"
 
-#: quickbook/js/calendar-onetime.js:1102
+#: quickbook/js/calendar-onetime.js:1162
 msgid "Create one-time appointment schedule"
 msgstr "Egyszeri találkozóütemezés létrehozása"
 
-#: quickbook/js/calendar-onetime.js:1102
+#: quickbook/js/calendar-onetime.js:1162
 msgid "Edit one-time appointment schedule"
 msgstr "Egyszeri találkozóütemezés szerkesztése"
 
-#: quickbook/js/calendar-onetime.js:1104
+#: quickbook/js/calendar-onetime.js:1164
 msgid "You need a calendar you can write to, to take appointments."
 msgstr "Találkozók fogadásához olyan naptárra van szüksége, amelybe írhat."
 
-#: quickbook/js/calendar-onetime.js:1107
+#: quickbook/js/calendar-onetime.js:1167
 msgid "Appointment name"
 msgstr "Találkozó neve"
 
-#: quickbook/js/calendar-onetime.js:1113
+#: quickbook/js/calendar-onetime.js:1173
 msgid "Create a Talk room"
 msgstr "Beszélgetés szoba létrehozása"
 
-#: quickbook/js/calendar-onetime.js:1122
+#: quickbook/js/calendar-onetime.js:1182
 msgid "A unique link will be generated for every booked appointment and sent via the confirmation email"
 msgstr "Egy egyéni hivatkozás lesz előállítva minden egyes lefoglalt találkozóhoz, és el lesz küldve a megerősítő e-mailben"
 
-#: quickbook/js/calendar-onetime.js:1126
+#: quickbook/js/calendar-onetime.js:1186
 msgid "Description"
 msgstr "Leírás"
 
-#: quickbook/js/calendar-onetime.js:1130
+#: quickbook/js/calendar-onetime.js:1190
 msgid "Duration (minutes)"
 msgstr "Időtartam (perc)"
 
-#: quickbook/js/calendar-onetime.js:1131
+#: quickbook/js/calendar-onetime.js:1191
 msgid "Increments"
 msgstr "Lépésköz"
 
-#: quickbook/js/calendar-onetime.js:1135
+#: quickbook/js/calendar-onetime.js:1195
 msgid "Visibility"
 msgstr "Láthatóság"
 
-#: quickbook/js/calendar-onetime.js:1136
+#: quickbook/js/calendar-onetime.js:1196
 msgid "Public – shown on profile page"
 msgstr "Nyilvános – megjelenik a profiloldalán"
 
-#: quickbook/js/calendar-onetime.js:1137
+#: quickbook/js/calendar-onetime.js:1197
 msgid "Private – only accessible via link"
 msgstr "Privát – csak hivatkozáson keresztül érhető el"
 
-#: quickbook/js/calendar-onetime.js:1142
+#: quickbook/js/calendar-onetime.js:1202
 msgid "Booking dates"
 msgstr "Foglalható dátumok"
 
-#: quickbook/js/calendar-onetime.js:1143
+#: quickbook/js/calendar-onetime.js:1203
 msgid "Times are in {timezone}."
 msgstr "Az időpontok a következő időzóna szerint értendők: {timezone}."
 
-#: quickbook/js/calendar-onetime.js:1149
+#: quickbook/js/calendar-onetime.js:1209
 msgid "Add date"
 msgstr "Dátum hozzáadása"
 
-#: quickbook/js/calendar-onetime.js:1164
+#: quickbook/js/calendar-onetime.js:1224
 msgid "Planning restrictions"
 msgstr "Tervezési korlátozások"
 
-#: quickbook/js/calendar-onetime.js:1166
+#: quickbook/js/calendar-onetime.js:1226
 msgid "Buffer before the event"
 msgstr "Esemény előtti pufferidő"
 
-#: quickbook/js/calendar-onetime.js:1167
+#: quickbook/js/calendar-onetime.js:1227
 msgid "Buffer after the event"
 msgstr "Esemény utáni pufferidő"
 
-#: quickbook/js/calendar-onetime.js:1170
+#: quickbook/js/calendar-onetime.js:1230
 msgid "Minimum time before next slot"
 msgstr "Következő időpont előtti minimális idő"
 
-#: quickbook/js/calendar-onetime.js:1171
+#: quickbook/js/calendar-onetime.js:1231
 msgid "Max slots per day"
 msgstr "Napi idősávok legnagyobb száma"
 
-#: quickbook/js/calendar-onetime.js:1177
+#: quickbook/js/calendar-onetime.js:1237
 msgid "It seems a rate limit has been reached. Please try again later."
 msgstr "Úgy néz ki, hogy elérte a forgalomkorlátot. Próbálja újra később."
 
-#: quickbook/js/calendar-onetime.js:1182
+#: quickbook/js/calendar-onetime.js:1242
 msgid "Save"
 msgstr "Mentés"
 
-#: quickbook/js/calendar-onetime.js:1182
+#: quickbook/js/calendar-onetime.js:1242
 msgid "Update"
 msgstr "Frissítés"
 
-#: quickbook/js/calendar-onetime.js:1193
+#: quickbook/js/calendar-onetime.js:1253
 msgid "One-time appointment schedule successfully created"
 msgstr "Egyszeri találkozóütemezés sikeresen létrehozva"
 
-#: quickbook/js/calendar-onetime.js:1193
+#: quickbook/js/calendar-onetime.js:1253
 msgid "One-time appointment schedule successfully updated"
 msgstr "Egyszeri találkozóütemezés sikeresen frissítve"
 
-#: quickbook/js/calendar-onetime.js:1205
+#: quickbook/js/calendar-onetime.js:1265
 msgid "Close"
 msgstr "Bezárás"
 
@@ -511,54 +512,62 @@ msgstr "Szabad időpontok lekérdezése"
 msgid "Booking storage"
 msgstr "Foglalások tárolása"
 
-#: quickbook/lib/Health/HealthText.php:36
+#: quickbook/lib/Health/HealthText.php:30
+msgid "Confirmation email copies (CC and BCC)"
+msgstr "A megerősítő e-mail másolatai (másolat és titkos másolat)"
+
+#: quickbook/lib/Health/HealthText.php:37
 msgid "Passed"
 msgstr "Sikeres"
 
-#: quickbook/lib/Health/HealthText.php:37
+#: quickbook/lib/Health/HealthText.php:38
 msgid "Failed"
 msgstr "Sikertelen"
 
-#: quickbook/lib/Health/HealthText.php:38
+#: quickbook/lib/Health/HealthText.php:39
 msgid "Warning"
 msgstr "Figyelmeztetés"
 
-#: quickbook/lib/Health/HealthText.php:39
+#: quickbook/lib/Health/HealthText.php:40
 msgid "Skipped"
 msgstr "Kihagyva"
 
-#: quickbook/lib/Health/HealthText.php:50
+#: quickbook/lib/Health/HealthText.php:51
 msgid "Booking page, booking API and Calendar link redirect load"
 msgstr "A foglalási oldal, a foglalási API és a Naptár hivatkozásának átirányítása betöltődik"
 
-#: quickbook/lib/Health/HealthText.php:51
+#: quickbook/lib/Health/HealthText.php:52
 msgid "The Calendar app is not enabled"
 msgstr "A Naptár alkalmazás nincs engedélyezve"
 
-#: quickbook/lib/Health/HealthText.php:52
+#: quickbook/lib/Health/HealthText.php:53
 msgid "All classes, methods and fields found"
 msgstr "Minden osztály, metódus és mező megtalálható"
 
-#: quickbook/lib/Health/HealthText.php:53
+#: quickbook/lib/Health/HealthText.php:54
 msgid "Can be created and edited"
 msgstr "Létrehozhatók és szerkeszthetők"
 
-#: quickbook/lib/Health/HealthText.php:54
+#: quickbook/lib/Health/HealthText.php:55
 msgid "Booking service, schedule service and booking storage load"
 msgstr "A foglalási szolgáltatás, az ütemezési szolgáltatás és a foglalások tárolója betöltődik"
 
-#: quickbook/lib/Health/HealthText.php:55
+#: quickbook/lib/Health/HealthText.php:56
 msgid "No appointment schedule exists yet"
 msgstr "Még nincs egyetlen találkozóütemezés sem"
 
-#: quickbook/lib/Health/HealthText.php:56
+#: quickbook/lib/Health/HealthText.php:57
 #, php-format
 msgid "Schedule \"%1$s\", free slots in the next 7 days: %2$s"
 msgstr "Ütemezés: „%1$s”, szabad időpontok a következő 7 napban: %2$s"
 
-#: quickbook/lib/Health/HealthText.php:57
+#: quickbook/lib/Health/HealthText.php:58
 msgid "Test booking stored and removed"
 msgstr "A tesztfoglalás elmentve és eltávolítva"
+
+#: quickbook/lib/Health/HealthText.php:59
+msgid "Can be added to the confirmation email"
+msgstr "Hozzáadhatók a megerősítő e-mailhez"
 
 #: quickbook/lib/Notification/Notifier.php:29
 #: quickbook/lib/Settings/AdminSection.php:24
@@ -600,56 +609,56 @@ msgstr "Adjon meg érvényes időpontokat"
 msgid "The end time must be after the start time"
 msgstr "A befejezési időnek a kezdési idő után kell lennie"
 
-#: quickbook/lib/OneTime/OneTimeService.php:278
+#: quickbook/lib/OneTime/OneTimeService.php:306
 msgid "Please enter a name of at most 128 characters"
 msgstr "Adjon meg egy legfeljebb 128 karakteres nevet"
 
-#: quickbook/lib/OneTime/OneTimeService.php:282
+#: quickbook/lib/OneTime/OneTimeService.php:310
 msgid "The location is too long"
 msgstr "A hely túl hosszú"
 
-#: quickbook/lib/OneTime/OneTimeService.php:286
+#: quickbook/lib/OneTime/OneTimeService.php:314
 msgid "The description is too long"
 msgstr "A leírás túl hosszú"
 
-#: quickbook/lib/OneTime/OneTimeService.php:291
+#: quickbook/lib/OneTime/OneTimeService.php:319
 msgid "Please enter the duration in minutes"
 msgstr "Adja meg az időtartamot percben"
 
-#: quickbook/lib/OneTime/OneTimeService.php:293
+#: quickbook/lib/OneTime/OneTimeService.php:321
 msgid "Please choose the increments"
 msgstr "Válassza ki a lépésközt"
 
-#: quickbook/lib/OneTime/OneTimeService.php:294
+#: quickbook/lib/OneTime/OneTimeService.php:322
 msgid "Please choose the buffer before the event"
 msgstr "Válassza ki az esemény előtti pufferidőt"
 
-#: quickbook/lib/OneTime/OneTimeService.php:295
+#: quickbook/lib/OneTime/OneTimeService.php:323
 msgid "Please choose the buffer after the event"
 msgstr "Válassza ki az esemény utáni pufferidőt"
 
-#: quickbook/lib/OneTime/OneTimeService.php:296
+#: quickbook/lib/OneTime/OneTimeService.php:324
 msgid "Please choose the minimum time before the next slot"
 msgstr "Válassza ki a következő időpont előtti minimális időt"
 
-#: quickbook/lib/OneTime/OneTimeService.php:299
+#: quickbook/lib/OneTime/OneTimeService.php:327
 msgid "Please enter the maximum number of slots per day, or leave it empty"
 msgstr "Adja meg a napi idősávok legnagyobb számát, vagy hagyja üresen"
 
-#: quickbook/lib/OneTime/OneTimeService.php:304
+#: quickbook/lib/OneTime/OneTimeService.php:332
 msgid "Please choose the visibility"
 msgstr "Válassza ki a láthatóságot"
 
-#: quickbook/lib/OneTime/OneTimeService.php:310
+#: quickbook/lib/OneTime/OneTimeService.php:338
 msgid "Please choose a booking calendar"
 msgstr "Válasszon foglalási naptárat"
 
-#: quickbook/lib/OneTime/OneTimeService.php:314
-#: quickbook/lib/OneTime/OneTimeService.php:319
+#: quickbook/lib/OneTime/OneTimeService.php:342
+#: quickbook/lib/OneTime/OneTimeService.php:347
 msgid "Please choose the calendars to check for conflicts"
 msgstr "Válassza ki a naptárakat az ütközés-ellenőrzéshez"
 
-#: quickbook/lib/OneTime/OneTimeService.php:328
+#: quickbook/lib/OneTime/OneTimeService.php:356
 msgid "Each time range must fit at least one appointment"
 msgstr "Minden időtartományba bele kell férnie legalább egy találkozónak"
 

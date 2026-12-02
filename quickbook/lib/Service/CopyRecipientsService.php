@@ -4,37 +4,35 @@ declare(strict_types=1);
 
 namespace OCA\QuickBook\Service;
 
-use OCA\QuickBook\AppInfo\Application;
 use OCA\QuickBook\Calendar\Schedule;
 use OCA\QuickBook\Db\CopyRecipients;
 use OCA\QuickBook\Db\CopyRecipientsMapper;
 use OCA\QuickBook\Exception\ValidationException;
+use OCP\DB\Exception as DbException;
 use OCP\IL10N;
 use OCP\Mail\IMailer;
-use Psr\Log\LoggerInterface;
 
 /**
  * CC and BCC addresses of a schedule: they get a copy of the booking confirmation email that
  * the Calendar app sends to the person who booked. Set by the schedule's owner in the Calendar
  * app, never shown on the booking page.
  *
- * The copy is the Calendar's own email: {@see self::bookingStarted()} remembers the booking
- * when the Calendar confirms it, {@see self::addToMessage()} adds the addresses to the email
- * to that person just before Nextcloud sends it.
+ * The copy is the Calendar's own email: {@see self::bookingStarted()} notes the booking when
+ * the Calendar confirms it, {@see PendingCopies} adds the addresses to the email to that
+ * person just before Nextcloud sends it.
  */
 class CopyRecipientsService {
 	/** Per field, so a schedule can not be turned into a mailing list */
 	public const MAX_ADDRESSES = 10;
 	private const MAX_ADDRESS_LENGTH = 254;
-
-	/** @var array<string, array{cc: list<string>, bcc: list<string>}> booker's address (lower case) => copies, this request only */
-	private array $pending = [];
+	/** More entries than this are refused unread: room for doubles and empty entries, not for a flood */
+	private const MAX_ENTRIES = 5 * self::MAX_ADDRESSES;
 
 	public function __construct(
 		private CopyRecipientsMapper $mapper,
+		private PendingCopies $pending,
 		private IMailer $mailer,
 		private IL10N $l,
-		private LoggerInterface $logger,
 	) {
 	}
 
@@ -91,14 +89,35 @@ class CopyRecipientsService {
 			}
 			return;
 		}
-		$isNew = $row === null;
-		$row ??= new CopyRecipients();
+		if ($row !== null) {
+			$this->mapper->update($this->fill($row, $schedule, $recipients));
+			return;
+		}
+		try {
+			$this->mapper->insert($this->fill(new CopyRecipients(), $schedule, $recipients));
+		} catch (DbException $e) {
+			if ($e->getReason() !== DbException::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
+				throw $e;
+			}
+			// Saved from two windows at once: the other one made the row first, this one is the latest
+			$row = $this->mapper->findByToken($schedule->token);
+			if ($row === null) {
+				throw $e;
+			}
+			$this->mapper->update($this->fill($row, $schedule, $recipients));
+		}
+	}
+
+	/**
+	 * @param array{cc: list<string>, bcc: list<string>} $recipients
+	 */
+	private function fill(CopyRecipients $row, Schedule $schedule, array $recipients): CopyRecipients {
 		$row->setToken($schedule->token);
 		$row->setConfigId($schedule->id);
 		$row->setUserId($schedule->userId);
 		$row->setCc(json_encode($recipients['cc'], JSON_THROW_ON_ERROR));
 		$row->setBcc(json_encode($recipients['bcc'], JSON_THROW_ON_ERROR));
-		$isNew ? $this->mapper->insert($row) : $this->mapper->update($row);
+		return $row;
 	}
 
 	public function deleteForToken(string $token): void {
@@ -120,63 +139,7 @@ class CopyRecipientsService {
 		$booker = mb_strtolower(trim($email));
 		// The person who booked gets the email anyway
 		$others = static fn (array $list): array => array_values(array_filter($list, static fn (string $address): bool => mb_strtolower($address) !== $booker));
-		$recipients = ['cc' => $others($recipients['cc']), 'bcc' => $others($recipients['bcc'])];
-		if ($recipients['cc'] === [] && $recipients['bcc'] === []) {
-			unset($this->pending[$booker]);
-			return;
-		}
-		$this->pending[$booker] = $recipients;
-	}
-
-	/**
-	 * Adds the copies to the confirmation email of a booking announced by {@see self::bookingStarted()}:
-	 * the first email of this request addressed only to the person who booked. Changes nothing else.
-	 *
-	 * @param object $message Nextcloud's message, read through the getters of its implementation
-	 */
-	public function addToMessage(object $message): void {
-		if ($this->pending === []) {
-			return;
-		}
-		foreach (['getTo', 'getCc', 'getBcc', 'setCc', 'setBcc'] as $method) {
-			if (!method_exists($message, $method)) {
-				$this->logger->warning('Quick Booking could not add CC/BCC to a booking confirmation: the email has no ' . $method . '()', ['app' => Application::APP_ID]);
-				return;
-			}
-		}
-		$to = self::addresses($message->getTo());
-		if (count($to) !== 1 || $message->getCc() !== [] || $message->getBcc() !== []) {
-			return;
-		}
-		$booker = mb_strtolower($to[0]);
-		$recipients = $this->pending[$booker] ?? null;
-		if ($recipients === null) {
-			return;
-		}
-		unset($this->pending[$booker]);
-		if ($recipients['cc'] !== []) {
-			$message->setCc($recipients['cc']);
-		}
-		if ($recipients['bcc'] !== []) {
-			$message->setBcc($recipients['bcc']);
-		}
-	}
-
-	/**
-	 * @return list<string> addresses of a recipient list like ['a@b.c', 'd@e.f' => 'Name']
-	 */
-	private static function addresses(mixed $list): array {
-		if (!is_array($list)) {
-			return [];
-		}
-		$result = [];
-		foreach ($list as $key => $value) {
-			$address = is_string($key) ? $key : $value;
-			if (is_string($address)) {
-				$result[] = trim($address);
-			}
-		}
-		return $result;
+		$this->pending->set($booker, $others($recipients['cc']), $others($recipients['bcc']));
 	}
 
 	/**
@@ -187,28 +150,42 @@ class CopyRecipientsService {
 		if ($value === null || $value === '') {
 			return [];
 		}
+		$tooMany = $this->l->n('You can enter at most %n address', 'You can enter at most %n addresses', self::MAX_ADDRESSES);
+		// Size first, so a huge list costs nothing: every check below is per entry
 		if (is_string($value)) {
+			if (strlen($value) > self::MAX_ENTRIES * (self::MAX_ADDRESS_LENGTH + 2)) {
+				throw new ValidationException($field, $tooMany);
+			}
 			$value = preg_split('/[,;\s]+/u', $value) ?: [];
 		}
 		if (!is_array($value) || !array_is_list($value)) {
 			throw new ValidationException($field, $message);
 		}
+		if (count($value) > self::MAX_ENTRIES) {
+			throw new ValidationException($field, $tooMany);
+		}
 		$result = [];
 		foreach ($value as $address) {
-			if (!is_string($address)) {
+			if (!is_string($address) || strlen($address) > 2 * self::MAX_ADDRESS_LENGTH) {
 				throw new ValidationException($field, $message);
 			}
 			$address = Input::singleLine($address);
 			if ($address === '') {
 				continue;
 			}
-			if (strlen($address) > self::MAX_ADDRESS_LENGTH || !$this->mailer->validateMailAddress($address)) {
+			if (strlen($address) > self::MAX_ADDRESS_LENGTH) {
 				throw new ValidationException($field, $message);
 			}
 			$result[mb_strtolower($address)] ??= $address;
 		}
 		if (count($result) > self::MAX_ADDRESSES) {
-			throw new ValidationException($field, $this->l->n('You can enter at most %n address', 'You can enter at most %n addresses', self::MAX_ADDRESSES));
+			throw new ValidationException($field, $tooMany);
+		}
+		// The costly check last, on at most MAX_ADDRESSES entries
+		foreach ($result as $address) {
+			if (!$this->mailer->validateMailAddress($address)) {
+				throw new ValidationException($field, $message);
+			}
 		}
 		return array_values($result);
 	}

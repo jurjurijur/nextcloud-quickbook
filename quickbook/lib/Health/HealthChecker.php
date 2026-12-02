@@ -9,7 +9,9 @@ use OCA\QuickBook\Controller\BookingApiController;
 use OCA\QuickBook\Controller\PageController;
 use OCA\QuickBook\Middleware\CalendarLinkMiddleware;
 use OCA\QuickBook\Service\BookingFlowService;
+use OCA\QuickBook\Service\PendingCopies;
 use OCP\IURLGenerator;
+use OCP\Mail\IMailer;
 use Psr\Container\ContainerInterface;
 
 /**
@@ -34,6 +36,7 @@ class HealthChecker {
 		private HealthState $state,
 		private ContainerInterface $container,
 		private IURLGenerator $urlGenerator,
+		private IMailer $mailer,
 	) {
 	}
 
@@ -42,7 +45,7 @@ class HealthChecker {
 	 * @return array{working: bool, note: string, results: list<array{name: string, status: string, detail: string}>}
 	 */
 	public function run(bool $manual): array {
-		$results = array_merge($this->selfTestComponents(), $this->calendar->selfTest());
+		$results = array_merge($this->selfTestComponents(), $this->calendar->selfTest(), $this->selfTestCopies());
 		$failed = array_values(array_filter($results, static fn (array $r) => $r['status'] === 'fail'));
 		$version = $this->state->currentVersions();
 		$note = '';
@@ -90,6 +93,25 @@ class HealthChecker {
 			$result = ['status' => 'fail', 'detail' => get_class($e) . ': ' . $e->getMessage(), 'detailId' => ''];
 		}
 		return [['id' => 'components', 'name' => 'Quick Booking components', ...$result, 'detailArgs' => []]];
+	}
+
+	/**
+	 * CC and BCC of the confirmation email need a few methods of Nextcloud's email message that
+	 * are not part of its public API. Not fatal: without them bookings work, only the copies stop.
+	 *
+	 * @return list<array{name: string, status: string, detail: string}>
+	 */
+	private function selfTestCopies(): array {
+		try {
+			$missing = PendingCopies::missingMethods($this->mailer->createMessage());
+			$problem = $missing === [] ? '' : 'the email message of this Nextcloud version has no ' . implode('(), ', $missing) . '()';
+		} catch (\Throwable $e) {
+			$problem = get_class($e) . ': ' . $e->getMessage();
+		}
+		$result = $problem === ''
+			? ['status' => 'pass', 'detail' => 'can be added to the confirmation email', 'detailId' => 'copies_usable']
+			: ['status' => 'warn', 'detail' => $problem, 'detailId' => ''];
+		return [['id' => 'copies', 'name' => 'Confirmation email copies (CC and BCC)', ...$result, 'detailArgs' => []]];
 	}
 
 	/**

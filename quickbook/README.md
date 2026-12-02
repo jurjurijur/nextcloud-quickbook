@@ -74,8 +74,12 @@ Nextcloud and the Calendar app are not modified.
   - Stored by Quick Booking (table `quickbook_recipients`, linked to the schedule's
     token). Quick Booking adds them to the Calendar's email just before Nextcloud
     sends it (Nextcloud's `BeforeMessageSent` event); nothing in the Calendar changes.
+    This reads the email's recipients through methods that are not part of Nextcloud's
+    public API. The self-check has a row for them ("Confirmation email copies"): if a
+    Nextcloud update removes them, that row shows a warning and only the copies stop.
   - In the Calendar's own form the fields are saved right after the Calendar saved the
-    schedule, with the id it answers with. They are shown only when the form is opened
+    schedule, with the id it answers with. If the Calendar saved a schedule and the
+    addresses could not be saved with it, a message says so. They are shown only when the form is opened
     from the Calendar's list (**+**, Edit, Duplicate), so they never show empty for a
     schedule that has addresses. While the Quick Booking section is not on the Calendar
     page (see the self-check), the fields are not there either; saved addresses keep
@@ -247,8 +251,10 @@ the self-check report (the same texts go to the log and into bug reports).
 - `lib/Middleware/CalendarLinkMiddleware.php`: Calendar booking link → Quick Booking
 - `lib/Service/BookingFlowService.php`: validation, limit per email address, per-schedule lock
 - `lib/OneTime/`: one-time schedules (exact dates, Calendar settings derived from them, repair)
-- `lib/Listener/`: the one-time section on the Calendar page, the booking guard for one-time dates, CC/BCC of the confirmation email, user removal
-- `lib/Service/CopyRecipientsService.php`: CC/BCC addresses: checks, storage, adding them to the confirmation email
+- `lib/Listener/`: the one-time section on the Calendar page, the booking guard for one-time dates, CC/BCC of the confirmation email (noting the booking, adding the addresses to the email), user removal
+- `lib/Service/CopyRecipientsService.php`: CC/BCC addresses: checks and storage
+- `lib/Service/PendingCopies.php`: the addresses waiting for a confirmation email; the only code loaded for every email Nextcloud sends
+- `lib/Controller/CalendarUserController.php`: shared base of the endpoints used from the Calendar page
 - `js/booking.js`, `css/booking.css`: the public booking page
 - `js/calendar-onetime.js`, `css/calendar-onetime.css`: the one-time section and form in the Calendar app, and the CC/BCC fields in both forms
 - `l10n/`: translations (generated from `../translationfiles/`, see Translations)
