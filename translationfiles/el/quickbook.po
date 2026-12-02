@@ -32,7 +32,7 @@ msgstr "Δεν ήταν δυνατή η φόρτωση των ελεύθερων
 msgid "Sorry, this time was just taken. Please choose another time."
 msgstr "Δυστυχώς, αυτή η ώρα μόλις κρατήθηκε. Παρακαλώ επιλέξτε άλλη ώρα."
 
-#: quickbook/js/booking.js:202 /work/quickbook/js/calendar-onetime.js:755
+#: quickbook/js/booking.js:202 /work/quickbook/js/calendar-onetime.js:963
 msgid "Please check your input."
 msgstr "Παρακαλώ ελέγξτε τα στοιχεία που εισαγάγατε."
 
@@ -48,7 +48,7 @@ msgstr "Κάνατε πάρα πολλές κρατήσεις σε σύντομ�
 msgid "Something went wrong while booking. Please try again."
 msgstr "Κάτι πήγε στραβά κατά την κράτηση. Παρακαλώ δοκιμάστε ξανά."
 
-#: quickbook/js/booking.js:217 /work/quickbook/js/calendar-onetime.js:764
+#: quickbook/js/booking.js:217 /work/quickbook/js/calendar-onetime.js:972
 msgid "Could not reach the server. Please check your connection and try again."
 msgstr "Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή. Παρακαλώ ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
 
@@ -160,7 +160,7 @@ msgstr "Ημερομηνία"
 msgid "Time"
 msgstr "Ώρα"
 
-#: quickbook/js/booking.js:404 /work/quickbook/js/calendar-onetime.js:900
+#: quickbook/js/booking.js:404 quickbook/js/calendar-onetime.js:1108
 msgid "Location"
 msgstr "Τοποθεσία"
 
@@ -204,221 +204,258 @@ msgstr "Συνέχεια στην τυπική σελίδα κρατήσεων"
 msgid "Please try again later."
 msgstr "Παρακαλώ δοκιμάστε ξανά αργότερα."
 
-#: quickbook/js/calendar-onetime.js:148 quickbook/js/calendar-onetime.js:162
+#: quickbook/js/calendar-onetime.js:152 quickbook/js/calendar-onetime.js:166
 msgid "{duration} minute"
 msgid_plural "{duration} minutes"
 msgstr[0] "{duration} λεπτό"
 msgstr[1] "{duration} λεπτά"
 
-#: quickbook/js/calendar-onetime.js:152
+#: quickbook/js/calendar-onetime.js:156
 msgid "{duration} week"
 msgid_plural "{duration} weeks"
 msgstr[0] "{duration} εβδομάδα"
 msgstr[1] "{duration} εβδομάδες"
 
-#: quickbook/js/calendar-onetime.js:156
+#: quickbook/js/calendar-onetime.js:160
 msgid "{duration} day"
 msgid_plural "{duration} days"
 msgstr[0] "{duration} ημέρα"
 msgstr[1] "{duration} ημέρες"
 
-#: quickbook/js/calendar-onetime.js:160
+#: quickbook/js/calendar-onetime.js:164
 msgid "{duration} hour"
 msgid_plural "{duration} hours"
 msgstr[0] "{duration} ώρα"
 msgstr[1] "{duration} ώρες"
 
-#: quickbook/js/calendar-onetime.js:262 quickbook/lib/Health/HealthText.php:25
+#: quickbook/js/calendar-onetime.js:266 quickbook/lib/Health/HealthText.php:25
 msgid "One-time appointment schedules"
 msgstr "Εφάπαξ προγράμματα ραντεβού"
 
-#: quickbook/js/calendar-onetime.js:305
+#: quickbook/js/calendar-onetime.js:309
 msgid "Actions"
 msgstr "Ενέργειες"
 
-#: quickbook/js/calendar-onetime.js:364 quickbook/js/calendar-onetime.js:985
+#: quickbook/js/calendar-onetime.js:368 quickbook/js/calendar-onetime.js:1195
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
-#: quickbook/js/calendar-onetime.js:365 quickbook/js/calendar-onetime.js:986
+#: quickbook/js/calendar-onetime.js:369 quickbook/js/calendar-onetime.js:1196
 msgid "Copy link"
 msgstr "Αντιγραφή συνδέσμου"
 
-#: quickbook/js/calendar-onetime.js:366
+#: quickbook/js/calendar-onetime.js:370
 msgid "Duplicate"
 msgstr "Δημιουργία αντιγράφου"
 
-#: quickbook/js/calendar-onetime.js:367
+#: quickbook/js/calendar-onetime.js:371
 msgid "Edit"
 msgstr "Επεξεργασία"
 
-#: quickbook/js/calendar-onetime.js:368
+#: quickbook/js/calendar-onetime.js:372
 msgid "Delete"
 msgstr "Διαγραφή"
 
-#: quickbook/js/calendar-onetime.js:412
+#: quickbook/js/calendar-onetime.js:416
 msgid "Appointment link was copied to clipboard"
 msgstr "Ο σύνδεσμος του ραντεβού αντιγράφηκε στο πρόχειρο"
 
-#: quickbook/js/calendar-onetime.js:414
+#: quickbook/js/calendar-onetime.js:418
 msgid "Appointment link could not be copied to clipboard"
 msgstr "Δεν ήταν δυνατή η αντιγραφή του συνδέσμου ραντεβού στο πρόχειρο"
 
-#: quickbook/js/calendar-onetime.js:427
+#: quickbook/js/calendar-onetime.js:431
 msgid "Could not delete the appointment schedule"
 msgstr "Δεν ήταν δυνατή η διαγραφή του προγράμματος ραντεβού"
 
-#: quickbook/js/calendar-onetime.js:533
+#: quickbook/js/calendar-onetime.js:540
 msgid "Remove {calendar}"
 msgstr "Αφαίρεση: {calendar}"
 
-#: quickbook/js/calendar-onetime.js:662
+#: quickbook/js/calendar-onetime.js:675
+#: quickbook/lib/Service/CopyRecipientsService.php:211
+msgid "You can enter at most %n address"
+msgid_plural "You can enter at most %n addresses"
+msgstr[0] "Μπορείτε να εισαγάγετε το πολύ %n διεύθυνση"
+msgstr[1] "Μπορείτε να εισαγάγετε το πολύ %n διευθύνσεις"
+
+#: quickbook/js/calendar-onetime.js:679
+#: quickbook/lib/Service/CopyRecipientsService.php:48
+msgid "Please enter valid CC email addresses, separated by commas"
+msgstr "Παρακαλώ εισαγάγετε έγκυρες διευθύνσεις email στην Κοιν., χωρισμένες με κόμματα"
+
+#: quickbook/js/calendar-onetime.js:680
+#: quickbook/lib/Service/CopyRecipientsService.php:49
+msgid "Please enter valid BCC email addresses, separated by commas"
+msgstr "Παρακαλώ εισαγάγετε έγκυρες διευθύνσεις email στην Ιδ. Κοιν., χωρισμένες με κόμματα"
+
+#: quickbook/js/calendar-onetime.js:700
+msgid "Booking confirmation email"
+msgstr "Email επιβεβαίωσης κράτησης"
+
+#: quickbook/js/calendar-onetime.js:701
+msgid "These addresses also receive the confirmation email sent to the person who books. CC addresses are visible to that person, BCC addresses are not. They are never shown on the booking page. Separate several addresses with commas."
+msgstr "Αυτές οι διευθύνσεις λαμβάνουν επίσης το email επιβεβαίωσης που αποστέλλεται στο άτομο που κάνει την κράτηση. Οι διευθύνσεις στην Κοιν. είναι ορατές σε αυτό το άτομο, ενώ οι διευθύνσεις στην Ιδ. Κοιν. όχι. Δεν εμφανίζονται ποτέ στη σελίδα κράτησης. Χωρίστε τις διευθύνσεις με κόμματα."
+
+#: quickbook/js/calendar-onetime.js:702
+msgid "CC"
+msgstr "Κοιν."
+
+#: quickbook/js/calendar-onetime.js:703
+msgid "BCC"
+msgstr "Ιδ. Κοιν."
+
+#: quickbook/js/calendar-onetime.js:809 quickbook/js/calendar-onetime.js:811
+msgid "The appointment schedule was saved, but its CC and BCC addresses were not."
+msgstr "Το πρόγραμμα ραντεβού αποθηκεύτηκε, αλλά οι διευθύνσεις Κοιν. και Ιδ. Κοιν. όχι."
+
+#: quickbook/js/calendar-onetime.js:862
 msgid "One-time appointment schedules could not be loaded. Please try again later."
 msgstr "Δεν ήταν δυνατή η φόρτωση των εφάπαξ προγραμμάτων ραντεβού. Παρακαλώ δοκιμάστε ξανά αργότερα."
 
-#: quickbook/js/calendar-onetime.js:759
+#: quickbook/js/calendar-onetime.js:967
 msgid "One-time appointment schedules are temporarily unavailable."
 msgstr "Τα εφάπαξ προγράμματα ραντεβού δεν είναι προσωρινά διαθέσιμα."
 
-#: quickbook/js/calendar-onetime.js:761
+#: quickbook/js/calendar-onetime.js:969
 msgid "Could not save. Please try again."
 msgstr "Δεν ήταν δυνατή η αποθήκευση. Παρακαλώ δοκιμάστε ξανά."
 
-#: quickbook/js/calendar-onetime.js:783
+#: quickbook/js/calendar-onetime.js:991
 msgid "{count} slot"
 msgid_plural "{count} slots"
 msgstr[0] "{count} θέση"
 msgstr[1] "{count} θέσεις"
 
-#: quickbook/js/calendar-onetime.js:794
+#: quickbook/js/calendar-onetime.js:1002
 msgid "Date {number}"
 msgstr "Ημερομηνία {number}"
 
-#: quickbook/js/calendar-onetime.js:798
+#: quickbook/js/calendar-onetime.js:1006
 msgid "{date}: from"
 msgstr "{date}: από"
 
-#: quickbook/js/calendar-onetime.js:799
+#: quickbook/js/calendar-onetime.js:1007
 msgid "to"
 msgstr "έως"
 
-#: quickbook/js/calendar-onetime.js:800
+#: quickbook/js/calendar-onetime.js:1008
 msgid "{date}: to"
 msgstr "{date}: έως"
 
-#: quickbook/js/calendar-onetime.js:804
+#: quickbook/js/calendar-onetime.js:1012
 msgid "Delete {date}"
 msgstr "Διαγραφή: {date}"
 
-#: quickbook/js/calendar-onetime.js:823
+#: quickbook/js/calendar-onetime.js:1031
 msgid "Calendars to check for conflicts"
 msgstr "Ημερολόγια για έλεγχο επικαλύψεων"
 
-#: quickbook/js/calendar-onetime.js:838
+#: quickbook/js/calendar-onetime.js:1046
 msgid "Booking calendar"
 msgstr "Ημερολόγιο κρατήσεων"
 
-#: quickbook/js/calendar-onetime.js:894
+#: quickbook/js/calendar-onetime.js:1102
 msgid "Create one-time appointment schedule"
 msgstr "Δημιουργία εφάπαξ προγράμματος ραντεβού"
 
-#: quickbook/js/calendar-onetime.js:894
+#: quickbook/js/calendar-onetime.js:1102
 msgid "Edit one-time appointment schedule"
 msgstr "Επεξεργασία εφάπαξ προγράμματος ραντεβού"
 
-#: quickbook/js/calendar-onetime.js:896
+#: quickbook/js/calendar-onetime.js:1104
 msgid "You need a calendar you can write to, to take appointments."
 msgstr "Για να δέχεστε ραντεβού, χρειάζεστε ένα ημερολόγιο στο οποίο έχετε δικαίωμα εγγραφής."
 
-#: quickbook/js/calendar-onetime.js:899
+#: quickbook/js/calendar-onetime.js:1107
 msgid "Appointment name"
 msgstr "Όνομα ραντεβού"
 
-#: quickbook/js/calendar-onetime.js:905
+#: quickbook/js/calendar-onetime.js:1113
 msgid "Create a Talk room"
 msgstr "Δημιουργία δωματίου Talk"
 
-#: quickbook/js/calendar-onetime.js:914
+#: quickbook/js/calendar-onetime.js:1122
 msgid "A unique link will be generated for every booked appointment and sent via the confirmation email"
 msgstr "Ένας μοναδικός σύνδεσμος θα δημιουργείται για κάθε κλεισμένο ραντεβού και θα αποστέλλεται μέσω του email επιβεβαίωσης."
 
-#: quickbook/js/calendar-onetime.js:918
+#: quickbook/js/calendar-onetime.js:1126
 msgid "Description"
 msgstr "Περιγραφή"
 
-#: quickbook/js/calendar-onetime.js:922
+#: quickbook/js/calendar-onetime.js:1130
 msgid "Duration (minutes)"
 msgstr "Διάρκεια (λεπτά)"
 
-#: quickbook/js/calendar-onetime.js:923
+#: quickbook/js/calendar-onetime.js:1131
 msgid "Increments"
 msgstr "Βήμα χρόνου"
 
-#: quickbook/js/calendar-onetime.js:927
+#: quickbook/js/calendar-onetime.js:1135
 msgid "Visibility"
 msgstr "Ορατότητα"
 
-#: quickbook/js/calendar-onetime.js:928
+#: quickbook/js/calendar-onetime.js:1136
 msgid "Public – shown on profile page"
 msgstr "Δημόσιο – εμφανίζεται στη σελίδα προφίλ"
 
-#: quickbook/js/calendar-onetime.js:929
+#: quickbook/js/calendar-onetime.js:1137
 msgid "Private – only accessible via link"
 msgstr "Ιδιωτικό – προσβάσιμο μόνο μέσω συνδέσμου"
 
-#: quickbook/js/calendar-onetime.js:934
+#: quickbook/js/calendar-onetime.js:1142
 msgid "Booking dates"
 msgstr "Ημερομηνίες κρατήσεων"
 
-#: quickbook/js/calendar-onetime.js:935
+#: quickbook/js/calendar-onetime.js:1143
 msgid "Times are in {timezone}."
 msgstr "Οι ώρες είναι στη ζώνη ώρας {timezone}."
 
-#: quickbook/js/calendar-onetime.js:941
+#: quickbook/js/calendar-onetime.js:1149
 msgid "Add date"
 msgstr "Προσθήκη ημερομηνίας"
 
-#: quickbook/js/calendar-onetime.js:956
+#: quickbook/js/calendar-onetime.js:1164
 msgid "Planning restrictions"
 msgstr "Περιορισμοί σχεδιασμού"
 
-#: quickbook/js/calendar-onetime.js:958
+#: quickbook/js/calendar-onetime.js:1166
 msgid "Buffer before the event"
 msgstr "Περιθώριο πριν από το συμβάν"
 
-#: quickbook/js/calendar-onetime.js:959
+#: quickbook/js/calendar-onetime.js:1167
 msgid "Buffer after the event"
 msgstr "Περιθώριο μετά το συμβάν"
 
-#: quickbook/js/calendar-onetime.js:962
+#: quickbook/js/calendar-onetime.js:1170
 msgid "Minimum time before next slot"
 msgstr "Ελάχιστος χρόνος πριν από την επόμενη θέση"
 
-#: quickbook/js/calendar-onetime.js:963
+#: quickbook/js/calendar-onetime.js:1171
 msgid "Max slots per day"
 msgstr "Μέγιστες θέσεις ανά ημέρα"
 
-#: quickbook/js/calendar-onetime.js:967
+#: quickbook/js/calendar-onetime.js:1177
 msgid "It seems a rate limit has been reached. Please try again later."
 msgstr "Φαίνεται ότι συμπληρώθηκε το όριο αιτημάτων. Παρακαλώ δοκιμάστε ξανά αργότερα."
 
-#: quickbook/js/calendar-onetime.js:972
+#: quickbook/js/calendar-onetime.js:1182
 msgid "Save"
 msgstr "Αποθήκευση"
 
-#: quickbook/js/calendar-onetime.js:972
+#: quickbook/js/calendar-onetime.js:1182
 msgid "Update"
 msgstr "Ενημέρωση"
 
-#: quickbook/js/calendar-onetime.js:983
+#: quickbook/js/calendar-onetime.js:1193
 msgid "One-time appointment schedule successfully created"
 msgstr "Το εφάπαξ πρόγραμμα ραντεβού δημιουργήθηκε με επιτυχία"
 
-#: quickbook/js/calendar-onetime.js:983
+#: quickbook/js/calendar-onetime.js:1193
 msgid "One-time appointment schedule successfully updated"
 msgstr "Το εφάπαξ πρόγραμμα ραντεβού ενημερώθηκε με επιτυχία"
 
-#: quickbook/js/calendar-onetime.js:995
+#: quickbook/js/calendar-onetime.js:1205
 msgid "Close"
 msgstr "Κλείσιμο"
 
@@ -563,56 +600,56 @@ msgstr "Παρακαλώ εισαγάγετε έγκυρες ώρες"
 msgid "The end time must be after the start time"
 msgstr "Η ώρα λήξης πρέπει να είναι μετά την ώρα έναρξης"
 
-#: quickbook/lib/OneTime/OneTimeService.php:252
+#: quickbook/lib/OneTime/OneTimeService.php:278
 msgid "Please enter a name of at most 128 characters"
 msgstr "Παρακαλώ εισαγάγετε ένα όνομα με 128 χαρακτήρες το πολύ"
 
-#: quickbook/lib/OneTime/OneTimeService.php:256
+#: quickbook/lib/OneTime/OneTimeService.php:282
 msgid "The location is too long"
 msgstr "Η τοποθεσία είναι πολύ μεγάλη"
 
-#: quickbook/lib/OneTime/OneTimeService.php:260
+#: quickbook/lib/OneTime/OneTimeService.php:286
 msgid "The description is too long"
 msgstr "Η περιγραφή είναι πολύ μεγάλη"
 
-#: quickbook/lib/OneTime/OneTimeService.php:265
+#: quickbook/lib/OneTime/OneTimeService.php:291
 msgid "Please enter the duration in minutes"
 msgstr "Παρακαλώ εισαγάγετε τη διάρκεια σε λεπτά"
 
-#: quickbook/lib/OneTime/OneTimeService.php:267
+#: quickbook/lib/OneTime/OneTimeService.php:293
 msgid "Please choose the increments"
 msgstr "Παρακαλώ επιλέξτε το βήμα χρόνου"
 
-#: quickbook/lib/OneTime/OneTimeService.php:268
+#: quickbook/lib/OneTime/OneTimeService.php:294
 msgid "Please choose the buffer before the event"
 msgstr "Παρακαλώ επιλέξτε το περιθώριο πριν από το συμβάν"
 
-#: quickbook/lib/OneTime/OneTimeService.php:269
+#: quickbook/lib/OneTime/OneTimeService.php:295
 msgid "Please choose the buffer after the event"
 msgstr "Παρακαλώ επιλέξτε το περιθώριο μετά το συμβάν"
 
-#: quickbook/lib/OneTime/OneTimeService.php:270
+#: quickbook/lib/OneTime/OneTimeService.php:296
 msgid "Please choose the minimum time before the next slot"
 msgstr "Παρακαλώ επιλέξτε τον ελάχιστο χρόνο πριν από την επόμενη θέση"
 
-#: quickbook/lib/OneTime/OneTimeService.php:273
+#: quickbook/lib/OneTime/OneTimeService.php:299
 msgid "Please enter the maximum number of slots per day, or leave it empty"
 msgstr "Παρακαλώ εισαγάγετε τον μέγιστο αριθμό θέσεων ανά ημέρα ή αφήστε το πεδίο κενό"
 
-#: quickbook/lib/OneTime/OneTimeService.php:278
+#: quickbook/lib/OneTime/OneTimeService.php:304
 msgid "Please choose the visibility"
 msgstr "Παρακαλώ επιλέξτε την ορατότητα"
 
-#: quickbook/lib/OneTime/OneTimeService.php:284
+#: quickbook/lib/OneTime/OneTimeService.php:310
 msgid "Please choose a booking calendar"
 msgstr "Παρακαλώ επιλέξτε ένα ημερολόγιο κρατήσεων"
 
-#: quickbook/lib/OneTime/OneTimeService.php:288
-#: quickbook/lib/OneTime/OneTimeService.php:293
+#: quickbook/lib/OneTime/OneTimeService.php:314
+#: quickbook/lib/OneTime/OneTimeService.php:319
 msgid "Please choose the calendars to check for conflicts"
 msgstr "Παρακαλώ επιλέξτε τα ημερολόγια για έλεγχο επικαλύψεων"
 
-#: quickbook/lib/OneTime/OneTimeService.php:302
+#: quickbook/lib/OneTime/OneTimeService.php:328
 msgid "Each time range must fit at least one appointment"
 msgstr "Κάθε χρονικό διάστημα πρέπει να χωρά τουλάχιστον ένα ραντεβού"
 

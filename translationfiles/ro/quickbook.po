@@ -32,7 +32,7 @@ msgstr "Orele libere nu au putut fi încărcate."
 msgid "Sorry, this time was just taken. Please choose another time."
 msgstr "Ne pare rău, această oră tocmai a fost ocupată. Alege altă oră."
 
-#: quickbook/js/booking.js:202 /work/quickbook/js/calendar-onetime.js:755
+#: quickbook/js/booking.js:202 /work/quickbook/js/calendar-onetime.js:963
 msgid "Please check your input."
 msgstr "Verifică datele introduse."
 
@@ -48,7 +48,7 @@ msgstr "Ai făcut prea multe rezervări într-un timp scurt. Încearcă din nou 
 msgid "Something went wrong while booking. Please try again."
 msgstr "A apărut o problemă la rezervare. Încearcă din nou."
 
-#: quickbook/js/booking.js:217 /work/quickbook/js/calendar-onetime.js:764
+#: quickbook/js/booking.js:217 /work/quickbook/js/calendar-onetime.js:972
 msgid "Could not reach the server. Please check your connection and try again."
 msgstr "Serverul nu a putut fi contactat. Verifică-ți conexiunea și încearcă din nou."
 
@@ -160,7 +160,7 @@ msgstr "Dată"
 msgid "Time"
 msgstr "Oră"
 
-#: quickbook/js/booking.js:404 /work/quickbook/js/calendar-onetime.js:900
+#: quickbook/js/booking.js:404 quickbook/js/calendar-onetime.js:1108
 msgid "Location"
 msgstr "Locație"
 
@@ -204,226 +204,264 @@ msgstr "Continuă pe pagina standard de rezervare"
 msgid "Please try again later."
 msgstr "Încearcă din nou mai târziu."
 
-#: quickbook/js/calendar-onetime.js:148 quickbook/js/calendar-onetime.js:162
+#: quickbook/js/calendar-onetime.js:152 quickbook/js/calendar-onetime.js:166
 msgid "{duration} minute"
 msgid_plural "{duration} minutes"
 msgstr[0] "{duration} minut"
 msgstr[1] "{duration} minute"
 msgstr[2] "{duration} de minute"
 
-#: quickbook/js/calendar-onetime.js:152
+#: quickbook/js/calendar-onetime.js:156
 msgid "{duration} week"
 msgid_plural "{duration} weeks"
 msgstr[0] "{duration} săptămână"
 msgstr[1] "{duration} săptămâni"
 msgstr[2] "{duration} de săptămâni"
 
-#: quickbook/js/calendar-onetime.js:156
+#: quickbook/js/calendar-onetime.js:160
 msgid "{duration} day"
 msgid_plural "{duration} days"
 msgstr[0] "{duration} zi"
 msgstr[1] "{duration} zile"
 msgstr[2] "{duration} de zile"
 
-#: quickbook/js/calendar-onetime.js:160
+#: quickbook/js/calendar-onetime.js:164
 msgid "{duration} hour"
 msgid_plural "{duration} hours"
 msgstr[0] "{duration} oră"
 msgstr[1] "{duration} ore"
 msgstr[2] "{duration} de ore"
 
-#: quickbook/js/calendar-onetime.js:262 quickbook/lib/Health/HealthText.php:25
+#: quickbook/js/calendar-onetime.js:266 quickbook/lib/Health/HealthText.php:25
 msgid "One-time appointment schedules"
 msgstr "Programe de rezervări ocazionale"
 
-#: quickbook/js/calendar-onetime.js:305
+#: quickbook/js/calendar-onetime.js:309
 msgid "Actions"
 msgstr "Acțiuni"
 
-#: quickbook/js/calendar-onetime.js:364 quickbook/js/calendar-onetime.js:985
+#: quickbook/js/calendar-onetime.js:368 quickbook/js/calendar-onetime.js:1195
 msgid "Preview"
 msgstr "Previzualizare"
 
-#: quickbook/js/calendar-onetime.js:365 quickbook/js/calendar-onetime.js:986
+#: quickbook/js/calendar-onetime.js:369 quickbook/js/calendar-onetime.js:1196
 msgid "Copy link"
 msgstr "Copiază linkul"
 
-#: quickbook/js/calendar-onetime.js:366
+#: quickbook/js/calendar-onetime.js:370
 msgid "Duplicate"
 msgstr "Duplică"
 
-#: quickbook/js/calendar-onetime.js:367
+#: quickbook/js/calendar-onetime.js:371
 msgid "Edit"
 msgstr "Editează"
 
-#: quickbook/js/calendar-onetime.js:368
+#: quickbook/js/calendar-onetime.js:372
 msgid "Delete"
 msgstr "Șterge"
 
-#: quickbook/js/calendar-onetime.js:412
+#: quickbook/js/calendar-onetime.js:416
 msgid "Appointment link was copied to clipboard"
 msgstr "Linkul programării a fost copiat în clipboard"
 
-#: quickbook/js/calendar-onetime.js:414
+#: quickbook/js/calendar-onetime.js:418
 msgid "Appointment link could not be copied to clipboard"
 msgstr "Linkul programării nu a putut fi copiat în clipboard"
 
-#: quickbook/js/calendar-onetime.js:427
+#: quickbook/js/calendar-onetime.js:431
 msgid "Could not delete the appointment schedule"
 msgstr "Programul de rezervări nu a putut fi șters"
 
-#: quickbook/js/calendar-onetime.js:533
+#: quickbook/js/calendar-onetime.js:540
 msgid "Remove {calendar}"
 msgstr "Elimină {calendar}"
 
-#: quickbook/js/calendar-onetime.js:662
+#: quickbook/js/calendar-onetime.js:675
+#: quickbook/lib/Service/CopyRecipientsService.php:211
+msgid "You can enter at most %n address"
+msgid_plural "You can enter at most %n addresses"
+msgstr[0] "Poți introduce cel mult %n adresă"
+msgstr[1] "Poți introduce cel mult %n adrese"
+msgstr[2] "Poți introduce cel mult %n de adrese"
+
+#: quickbook/js/calendar-onetime.js:679
+#: quickbook/lib/Service/CopyRecipientsService.php:48
+msgid "Please enter valid CC email addresses, separated by commas"
+msgstr "Introdu adrese de e-mail valide în CC, separate prin virgule"
+
+#: quickbook/js/calendar-onetime.js:680
+#: quickbook/lib/Service/CopyRecipientsService.php:49
+msgid "Please enter valid BCC email addresses, separated by commas"
+msgstr "Introdu adrese de e-mail valide în BCC, separate prin virgule"
+
+#: quickbook/js/calendar-onetime.js:700
+msgid "Booking confirmation email"
+msgstr "E-mail de confirmare a rezervării"
+
+#: quickbook/js/calendar-onetime.js:701
+msgid "These addresses also receive the confirmation email sent to the person who books. CC addresses are visible to that person, BCC addresses are not. They are never shown on the booking page. Separate several addresses with commas."
+msgstr "Aceste adrese primesc și e-mailul de confirmare trimis persoanei care face rezervarea. Adresele din CC sunt vizibile pentru acea persoană, cele din BCC nu. Nu sunt afișate niciodată pe pagina de rezervare. Separă mai multe adrese prin virgule."
+
+#: quickbook/js/calendar-onetime.js:702
+msgid "CC"
+msgstr "CC"
+
+#: quickbook/js/calendar-onetime.js:703
+msgid "BCC"
+msgstr "BCC"
+
+#: quickbook/js/calendar-onetime.js:809 quickbook/js/calendar-onetime.js:811
+msgid "The appointment schedule was saved, but its CC and BCC addresses were not."
+msgstr "Programul de rezervări a fost salvat, dar adresele sale CC și BCC nu."
+
+#: quickbook/js/calendar-onetime.js:862
 msgid "One-time appointment schedules could not be loaded. Please try again later."
 msgstr "Programele de rezervări ocazionale nu au putut fi încărcate. Încearcă din nou mai târziu."
 
-#: quickbook/js/calendar-onetime.js:759
+#: quickbook/js/calendar-onetime.js:967
 msgid "One-time appointment schedules are temporarily unavailable."
 msgstr "Programele de rezervări ocazionale sunt temporar indisponibile."
 
-#: quickbook/js/calendar-onetime.js:761
+#: quickbook/js/calendar-onetime.js:969
 msgid "Could not save. Please try again."
 msgstr "Nu s-a putut salva. Încearcă din nou."
 
-#: quickbook/js/calendar-onetime.js:783
+#: quickbook/js/calendar-onetime.js:991
 msgid "{count} slot"
 msgid_plural "{count} slots"
 msgstr[0] "{count} interval"
 msgstr[1] "{count} intervale"
 msgstr[2] "{count} de intervale"
 
-#: quickbook/js/calendar-onetime.js:794
+#: quickbook/js/calendar-onetime.js:1002
 msgid "Date {number}"
 msgstr "Data {number}"
 
-#: quickbook/js/calendar-onetime.js:798
+#: quickbook/js/calendar-onetime.js:1006
 msgid "{date}: from"
 msgstr "{date}: de la"
 
-#: quickbook/js/calendar-onetime.js:799
+#: quickbook/js/calendar-onetime.js:1007
 msgid "to"
 msgstr "până la"
 
-#: quickbook/js/calendar-onetime.js:800
+#: quickbook/js/calendar-onetime.js:1008
 msgid "{date}: to"
 msgstr "{date}: până la"
 
-#: quickbook/js/calendar-onetime.js:804
+#: quickbook/js/calendar-onetime.js:1012
 msgid "Delete {date}"
 msgstr "Șterge {date}"
 
-#: quickbook/js/calendar-onetime.js:823
+#: quickbook/js/calendar-onetime.js:1031
 msgid "Calendars to check for conflicts"
 msgstr "Calendare verificate pentru suprapuneri"
 
-#: quickbook/js/calendar-onetime.js:838
+#: quickbook/js/calendar-onetime.js:1046
 msgid "Booking calendar"
 msgstr "Calendarul pentru rezervări"
 
-#: quickbook/js/calendar-onetime.js:894
+#: quickbook/js/calendar-onetime.js:1102
 msgid "Create one-time appointment schedule"
 msgstr "Creează un program de rezervări ocazional"
 
-#: quickbook/js/calendar-onetime.js:894
+#: quickbook/js/calendar-onetime.js:1102
 msgid "Edit one-time appointment schedule"
 msgstr "Editează programul de rezervări ocazional"
 
-#: quickbook/js/calendar-onetime.js:896
+#: quickbook/js/calendar-onetime.js:1104
 msgid "You need a calendar you can write to, to take appointments."
 msgstr "Ai nevoie de un calendar în care poți scrie pentru a primi programări."
 
-#: quickbook/js/calendar-onetime.js:899
+#: quickbook/js/calendar-onetime.js:1107
 msgid "Appointment name"
 msgstr "Numele programării"
 
-#: quickbook/js/calendar-onetime.js:905
+#: quickbook/js/calendar-onetime.js:1113
 msgid "Create a Talk room"
 msgstr "Creează o cameră Talk"
 
-#: quickbook/js/calendar-onetime.js:914
+#: quickbook/js/calendar-onetime.js:1122
 msgid "A unique link will be generated for every booked appointment and sent via the confirmation email"
 msgstr "Pentru fiecare programare rezervată va fi generat un link unic, trimis prin e-mailul de confirmare"
 
-#: quickbook/js/calendar-onetime.js:918
+#: quickbook/js/calendar-onetime.js:1126
 msgid "Description"
 msgstr "Descriere"
 
-#: quickbook/js/calendar-onetime.js:922
+#: quickbook/js/calendar-onetime.js:1130
 msgid "Duration (minutes)"
 msgstr "Durată (minute)"
 
-#: quickbook/js/calendar-onetime.js:923
+#: quickbook/js/calendar-onetime.js:1131
 msgid "Increments"
 msgstr "Pas"
 
-#: quickbook/js/calendar-onetime.js:927
+#: quickbook/js/calendar-onetime.js:1135
 msgid "Visibility"
 msgstr "Vizibilitate"
 
-#: quickbook/js/calendar-onetime.js:928
+#: quickbook/js/calendar-onetime.js:1136
 msgid "Public – shown on profile page"
 msgstr "Public – afișat pe pagina de profil"
 
-#: quickbook/js/calendar-onetime.js:929
+#: quickbook/js/calendar-onetime.js:1137
 msgid "Private – only accessible via link"
 msgstr "Privat – accesibil doar prin link"
 
-#: quickbook/js/calendar-onetime.js:934
+#: quickbook/js/calendar-onetime.js:1142
 msgid "Booking dates"
 msgstr "Date pentru rezervări"
 
-#: quickbook/js/calendar-onetime.js:935
+#: quickbook/js/calendar-onetime.js:1143
 msgid "Times are in {timezone}."
 msgstr "Orele sunt în fusul orar {timezone}."
 
-#: quickbook/js/calendar-onetime.js:941
+#: quickbook/js/calendar-onetime.js:1149
 msgid "Add date"
 msgstr "Adaugă o dată"
 
-#: quickbook/js/calendar-onetime.js:956
+#: quickbook/js/calendar-onetime.js:1164
 msgid "Planning restrictions"
 msgstr "Restricții de planificare"
 
-#: quickbook/js/calendar-onetime.js:958
+#: quickbook/js/calendar-onetime.js:1166
 msgid "Buffer before the event"
 msgstr "Pauză înainte de eveniment"
 
-#: quickbook/js/calendar-onetime.js:959
+#: quickbook/js/calendar-onetime.js:1167
 msgid "Buffer after the event"
 msgstr "Pauză după eveniment"
 
-#: quickbook/js/calendar-onetime.js:962
+#: quickbook/js/calendar-onetime.js:1170
 msgid "Minimum time before next slot"
 msgstr "Timp minim până la următorul interval"
 
-#: quickbook/js/calendar-onetime.js:963
+#: quickbook/js/calendar-onetime.js:1171
 msgid "Max slots per day"
 msgstr "Număr maxim de intervale pe zi"
 
-#: quickbook/js/calendar-onetime.js:967
+#: quickbook/js/calendar-onetime.js:1177
 msgid "It seems a rate limit has been reached. Please try again later."
 msgstr "Se pare că a fost atinsă o limită de solicitări. Încearcă din nou mai târziu."
 
-#: quickbook/js/calendar-onetime.js:972
+#: quickbook/js/calendar-onetime.js:1182
 msgid "Save"
 msgstr "Salvează"
 
-#: quickbook/js/calendar-onetime.js:972
+#: quickbook/js/calendar-onetime.js:1182
 msgid "Update"
 msgstr "Actualizează"
 
-#: quickbook/js/calendar-onetime.js:983
+#: quickbook/js/calendar-onetime.js:1193
 msgid "One-time appointment schedule successfully created"
 msgstr "Programul de rezervări ocazional a fost creat"
 
-#: quickbook/js/calendar-onetime.js:983
+#: quickbook/js/calendar-onetime.js:1193
 msgid "One-time appointment schedule successfully updated"
 msgstr "Programul de rezervări ocazional a fost actualizat"
 
-#: quickbook/js/calendar-onetime.js:995
+#: quickbook/js/calendar-onetime.js:1205
 msgid "Close"
 msgstr "Închide"
 
@@ -568,56 +606,56 @@ msgstr "Introdu ore valide"
 msgid "The end time must be after the start time"
 msgstr "Ora de sfârșit trebuie să fie după ora de început"
 
-#: quickbook/lib/OneTime/OneTimeService.php:252
+#: quickbook/lib/OneTime/OneTimeService.php:278
 msgid "Please enter a name of at most 128 characters"
 msgstr "Introdu un nume de cel mult 128 de caractere"
 
-#: quickbook/lib/OneTime/OneTimeService.php:256
+#: quickbook/lib/OneTime/OneTimeService.php:282
 msgid "The location is too long"
 msgstr "Locația este prea lungă"
 
-#: quickbook/lib/OneTime/OneTimeService.php:260
+#: quickbook/lib/OneTime/OneTimeService.php:286
 msgid "The description is too long"
 msgstr "Descrierea este prea lungă"
 
-#: quickbook/lib/OneTime/OneTimeService.php:265
+#: quickbook/lib/OneTime/OneTimeService.php:291
 msgid "Please enter the duration in minutes"
 msgstr "Introdu durata în minute"
 
-#: quickbook/lib/OneTime/OneTimeService.php:267
+#: quickbook/lib/OneTime/OneTimeService.php:293
 msgid "Please choose the increments"
 msgstr "Alege pasul"
 
-#: quickbook/lib/OneTime/OneTimeService.php:268
+#: quickbook/lib/OneTime/OneTimeService.php:294
 msgid "Please choose the buffer before the event"
 msgstr "Alege pauza dinainte de eveniment"
 
-#: quickbook/lib/OneTime/OneTimeService.php:269
+#: quickbook/lib/OneTime/OneTimeService.php:295
 msgid "Please choose the buffer after the event"
 msgstr "Alege pauza de după eveniment"
 
-#: quickbook/lib/OneTime/OneTimeService.php:270
+#: quickbook/lib/OneTime/OneTimeService.php:296
 msgid "Please choose the minimum time before the next slot"
 msgstr "Alege timpul minim până la următorul interval"
 
-#: quickbook/lib/OneTime/OneTimeService.php:273
+#: quickbook/lib/OneTime/OneTimeService.php:299
 msgid "Please enter the maximum number of slots per day, or leave it empty"
 msgstr "Introdu numărul maxim de intervale pe zi sau lasă câmpul gol"
 
-#: quickbook/lib/OneTime/OneTimeService.php:278
+#: quickbook/lib/OneTime/OneTimeService.php:304
 msgid "Please choose the visibility"
 msgstr "Alege vizibilitatea"
 
-#: quickbook/lib/OneTime/OneTimeService.php:284
+#: quickbook/lib/OneTime/OneTimeService.php:310
 msgid "Please choose a booking calendar"
 msgstr "Alege un calendar pentru rezervări"
 
-#: quickbook/lib/OneTime/OneTimeService.php:288
-#: quickbook/lib/OneTime/OneTimeService.php:293
+#: quickbook/lib/OneTime/OneTimeService.php:314
+#: quickbook/lib/OneTime/OneTimeService.php:319
 msgid "Please choose the calendars to check for conflicts"
 msgstr "Alege calendarele verificate pentru suprapuneri"
 
-#: quickbook/lib/OneTime/OneTimeService.php:302
+#: quickbook/lib/OneTime/OneTimeService.php:328
 msgid "Each time range must fit at least one appointment"
 msgstr "Fiecare interval orar trebuie să permită cel puțin o programare"
 

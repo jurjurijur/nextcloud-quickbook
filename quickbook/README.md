@@ -61,6 +61,25 @@ Nextcloud and the Calendar app are not modified.
   - Past dates stay in the schedule; nothing is deleted automatically.
   - If a Calendar update changes the code this feature uses, only the one-time
     section disappears from the Calendar (see the self-check). Bookings keep working.
+- **CC and BCC for the confirmation email**: the Calendar's own "Create appointment
+  schedule" form (and Edit, Duplicate) and the one-time form get a **Booking
+  confirmation email** section with **CC** and **BCC** fields (up to 10 addresses
+  each, separated by commas). These addresses receive the same confirmation email,
+  with the `.ics` file, that the Calendar sends to the person who books; CC addresses
+  are visible to that person, BCC addresses are not. They are never shown on the
+  booking page.
+  - It works for bookings through Quick Booking and through the Calendar's own booking
+    page (the fallback), once the visitor has confirmed. The "please confirm" email
+    and the organizer's email get no copies.
+  - Stored by Quick Booking (table `quickbook_recipients`, linked to the schedule's
+    token). Quick Booking adds them to the Calendar's email just before Nextcloud
+    sends it (Nextcloud's `BeforeMessageSent` event); nothing in the Calendar changes.
+  - In the Calendar's own form the fields are saved right after the Calendar saved the
+    schedule, with the id it answers with. They are shown only when the form is opened
+    from the Calendar's list (**+**, Edit, Duplicate), so they never show empty for a
+    schedule that has addresses. While the Quick Booking section is not on the Calendar
+    page (see the self-check), the fields are not there either; saved addresses keep
+    getting their copies.
 - **Minimum notice**: use the Calendar's own "Minimum time before next slot"
   setting of the schedule; Quick Booking follows it.
 - **Rate limit**: 5 bookings per visitor per hour (Nextcloud's built-in rate
@@ -228,7 +247,8 @@ the self-check report (the same texts go to the log and into bug reports).
 - `lib/Middleware/CalendarLinkMiddleware.php`: Calendar booking link → Quick Booking
 - `lib/Service/BookingFlowService.php`: validation, limit per email address, per-schedule lock
 - `lib/OneTime/`: one-time schedules (exact dates, Calendar settings derived from them, repair)
-- `lib/Listener/`: the one-time section on the Calendar page, the booking guard for one-time dates, user removal
+- `lib/Listener/`: the one-time section on the Calendar page, the booking guard for one-time dates, CC/BCC of the confirmation email, user removal
+- `lib/Service/CopyRecipientsService.php`: CC/BCC addresses: checks, storage, adding them to the confirmation email
 - `js/booking.js`, `css/booking.css`: the public booking page
-- `js/calendar-onetime.js`, `css/calendar-onetime.css`: the one-time section and form in the Calendar app
+- `js/calendar-onetime.js`, `css/calendar-onetime.css`: the one-time section and form in the Calendar app, and the CC/BCC fields in both forms
 - `l10n/`: translations (generated from `../translationfiles/`, see Translations)

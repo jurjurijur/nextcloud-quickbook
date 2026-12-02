@@ -32,7 +32,7 @@ msgstr "Không thể tải các giờ trống."
 msgid "Sorry, this time was just taken. Please choose another time."
 msgstr "Rất tiếc, giờ này vừa có người đặt. Vui lòng chọn giờ khác."
 
-#: quickbook/js/booking.js:202 /work/quickbook/js/calendar-onetime.js:755
+#: quickbook/js/booking.js:202 /work/quickbook/js/calendar-onetime.js:963
 msgid "Please check your input."
 msgstr "Vui lòng kiểm tra lại thông tin bạn đã nhập."
 
@@ -48,7 +48,7 @@ msgstr "Bạn đã đặt quá nhiều cuộc hẹn trong một thời gian ng�
 msgid "Something went wrong while booking. Please try again."
 msgstr "Đã xảy ra lỗi khi đặt hẹn. Vui lòng thử lại."
 
-#: quickbook/js/booking.js:217 /work/quickbook/js/calendar-onetime.js:764
+#: quickbook/js/booking.js:217 /work/quickbook/js/calendar-onetime.js:972
 msgid "Could not reach the server. Please check your connection and try again."
 msgstr "Không thể kết nối tới máy chủ. Vui lòng kiểm tra kết nối của bạn rồi thử lại."
 
@@ -160,7 +160,7 @@ msgstr "Ngày"
 msgid "Time"
 msgstr "Thời gian"
 
-#: quickbook/js/booking.js:404 /work/quickbook/js/calendar-onetime.js:900
+#: quickbook/js/booking.js:404 quickbook/js/calendar-onetime.js:1108
 msgid "Location"
 msgstr "Vị trí"
 
@@ -204,216 +204,252 @@ msgstr "Tiếp tục trên trang đặt hẹn tiêu chuẩn"
 msgid "Please try again later."
 msgstr "Vui lòng thử lại sau."
 
-#: quickbook/js/calendar-onetime.js:148 quickbook/js/calendar-onetime.js:162
+#: quickbook/js/calendar-onetime.js:152 quickbook/js/calendar-onetime.js:166
 msgid "{duration} minute"
 msgid_plural "{duration} minutes"
 msgstr[0] "{duration} phút"
 
-#: quickbook/js/calendar-onetime.js:152
+#: quickbook/js/calendar-onetime.js:156
 msgid "{duration} week"
 msgid_plural "{duration} weeks"
 msgstr[0] "{duration} tuần"
 
-#: quickbook/js/calendar-onetime.js:156
+#: quickbook/js/calendar-onetime.js:160
 msgid "{duration} day"
 msgid_plural "{duration} days"
 msgstr[0] "{duration} ngày"
 
-#: quickbook/js/calendar-onetime.js:160
+#: quickbook/js/calendar-onetime.js:164
 msgid "{duration} hour"
 msgid_plural "{duration} hours"
 msgstr[0] "{duration} giờ"
 
-#: quickbook/js/calendar-onetime.js:262 quickbook/lib/Health/HealthText.php:25
+#: quickbook/js/calendar-onetime.js:266 quickbook/lib/Health/HealthText.php:25
 msgid "One-time appointment schedules"
 msgstr "Lịch trình cuộc hẹn một lần"
 
-#: quickbook/js/calendar-onetime.js:305
+#: quickbook/js/calendar-onetime.js:309
 msgid "Actions"
 msgstr "Hành động"
 
-#: quickbook/js/calendar-onetime.js:364 quickbook/js/calendar-onetime.js:985
+#: quickbook/js/calendar-onetime.js:368 quickbook/js/calendar-onetime.js:1195
 msgid "Preview"
 msgstr "Xem trước"
 
-#: quickbook/js/calendar-onetime.js:365 quickbook/js/calendar-onetime.js:986
+#: quickbook/js/calendar-onetime.js:369 quickbook/js/calendar-onetime.js:1196
 msgid "Copy link"
 msgstr "Sao chép liên kết"
 
-#: quickbook/js/calendar-onetime.js:366
+#: quickbook/js/calendar-onetime.js:370
 msgid "Duplicate"
 msgstr "Nhân bản"
 
-#: quickbook/js/calendar-onetime.js:367
+#: quickbook/js/calendar-onetime.js:371
 msgid "Edit"
 msgstr "Chỉnh sửa"
 
-#: quickbook/js/calendar-onetime.js:368
+#: quickbook/js/calendar-onetime.js:372
 msgid "Delete"
 msgstr "Xóa"
 
-#: quickbook/js/calendar-onetime.js:412
+#: quickbook/js/calendar-onetime.js:416
 msgid "Appointment link was copied to clipboard"
 msgstr "Liên kết cuộc hẹn đã được sao chép vào bảng tạm"
 
-#: quickbook/js/calendar-onetime.js:414
+#: quickbook/js/calendar-onetime.js:418
 msgid "Appointment link could not be copied to clipboard"
 msgstr "Liên kết cuộc hẹn không thể được sao chép vào bảng tạm"
 
-#: quickbook/js/calendar-onetime.js:427
+#: quickbook/js/calendar-onetime.js:431
 msgid "Could not delete the appointment schedule"
 msgstr "Không thể xóa lịch trình cuộc hẹn"
 
-#: quickbook/js/calendar-onetime.js:533
+#: quickbook/js/calendar-onetime.js:540
 msgid "Remove {calendar}"
 msgstr "Gỡ bỏ {calendar}"
 
-#: quickbook/js/calendar-onetime.js:662
+#: quickbook/js/calendar-onetime.js:675
+#: quickbook/lib/Service/CopyRecipientsService.php:211
+msgid "You can enter at most %n address"
+msgid_plural "You can enter at most %n addresses"
+msgstr[0] "Bạn có thể nhập tối đa %n địa chỉ"
+
+#: quickbook/js/calendar-onetime.js:679
+#: quickbook/lib/Service/CopyRecipientsService.php:48
+msgid "Please enter valid CC email addresses, separated by commas"
+msgstr "Vui lòng nhập các địa chỉ thư điện tử CC hợp lệ, phân tách bằng dấu phẩy"
+
+#: quickbook/js/calendar-onetime.js:680
+#: quickbook/lib/Service/CopyRecipientsService.php:49
+msgid "Please enter valid BCC email addresses, separated by commas"
+msgstr "Vui lòng nhập các địa chỉ thư điện tử BCC hợp lệ, phân tách bằng dấu phẩy"
+
+#: quickbook/js/calendar-onetime.js:700
+msgid "Booking confirmation email"
+msgstr "Thư điện tử xác nhận đặt hẹn"
+
+#: quickbook/js/calendar-onetime.js:701
+msgid "These addresses also receive the confirmation email sent to the person who books. CC addresses are visible to that person, BCC addresses are not. They are never shown on the booking page. Separate several addresses with commas."
+msgstr "Các địa chỉ này cũng nhận thư điện tử xác nhận được gửi tới người đặt hẹn. Người đó có thể thấy các địa chỉ CC, nhưng không thấy các địa chỉ BCC. Chúng không bao giờ được hiển thị trên trang đặt hẹn. Phân tách nhiều địa chỉ bằng dấu phẩy."
+
+#: quickbook/js/calendar-onetime.js:702
+msgid "CC"
+msgstr "CC"
+
+#: quickbook/js/calendar-onetime.js:703
+msgid "BCC"
+msgstr "BCC"
+
+#: quickbook/js/calendar-onetime.js:809 quickbook/js/calendar-onetime.js:811
+msgid "The appointment schedule was saved, but its CC and BCC addresses were not."
+msgstr "Lịch trình cuộc hẹn đã được lưu, nhưng các địa chỉ CC và BCC thì chưa."
+
+#: quickbook/js/calendar-onetime.js:862
 msgid "One-time appointment schedules could not be loaded. Please try again later."
 msgstr "Không thể tải các lịch trình cuộc hẹn một lần. Vui lòng thử lại sau."
 
-#: quickbook/js/calendar-onetime.js:759
+#: quickbook/js/calendar-onetime.js:967
 msgid "One-time appointment schedules are temporarily unavailable."
 msgstr "Lịch trình cuộc hẹn một lần tạm thời không khả dụng."
 
-#: quickbook/js/calendar-onetime.js:761
+#: quickbook/js/calendar-onetime.js:969
 msgid "Could not save. Please try again."
 msgstr "Không thể lưu. Vui lòng thử lại."
 
-#: quickbook/js/calendar-onetime.js:783
+#: quickbook/js/calendar-onetime.js:991
 msgid "{count} slot"
 msgid_plural "{count} slots"
 msgstr[0] "{count} suất"
 
-#: quickbook/js/calendar-onetime.js:794
+#: quickbook/js/calendar-onetime.js:1002
 msgid "Date {number}"
 msgstr "Ngày {number}"
 
-#: quickbook/js/calendar-onetime.js:798
+#: quickbook/js/calendar-onetime.js:1006
 msgid "{date}: from"
 msgstr "{date}: từ"
 
-#: quickbook/js/calendar-onetime.js:799
+#: quickbook/js/calendar-onetime.js:1007
 msgid "to"
 msgstr "đến"
 
-#: quickbook/js/calendar-onetime.js:800
+#: quickbook/js/calendar-onetime.js:1008
 msgid "{date}: to"
 msgstr "{date}: đến"
 
-#: quickbook/js/calendar-onetime.js:804
+#: quickbook/js/calendar-onetime.js:1012
 msgid "Delete {date}"
 msgstr "Xóa {date}"
 
-#: quickbook/js/calendar-onetime.js:823
+#: quickbook/js/calendar-onetime.js:1031
 msgid "Calendars to check for conflicts"
 msgstr "Các lịch cần kiểm tra xung đột"
 
-#: quickbook/js/calendar-onetime.js:838
+#: quickbook/js/calendar-onetime.js:1046
 msgid "Booking calendar"
 msgstr "Lịch dùng để đặt hẹn"
 
-#: quickbook/js/calendar-onetime.js:894
+#: quickbook/js/calendar-onetime.js:1102
 msgid "Create one-time appointment schedule"
 msgstr "Tạo lịch trình cuộc hẹn một lần"
 
-#: quickbook/js/calendar-onetime.js:894
+#: quickbook/js/calendar-onetime.js:1102
 msgid "Edit one-time appointment schedule"
 msgstr "Chỉnh sửa lịch trình cuộc hẹn một lần"
 
-#: quickbook/js/calendar-onetime.js:896
+#: quickbook/js/calendar-onetime.js:1104
 msgid "You need a calendar you can write to, to take appointments."
 msgstr "Bạn cần có một lịch mà bạn có quyền ghi để nhận cuộc hẹn."
 
-#: quickbook/js/calendar-onetime.js:899
+#: quickbook/js/calendar-onetime.js:1107
 msgid "Appointment name"
 msgstr "Tên cuộc hẹn"
 
-#: quickbook/js/calendar-onetime.js:905
+#: quickbook/js/calendar-onetime.js:1113
 msgid "Create a Talk room"
 msgstr "Tạo phòng Talk"
 
-#: quickbook/js/calendar-onetime.js:914
+#: quickbook/js/calendar-onetime.js:1122
 msgid "A unique link will be generated for every booked appointment and sent via the confirmation email"
 msgstr "Một liên kết riêng sẽ được tạo cho mỗi cuộc hẹn đã đặt và được gửi qua thư điện tử xác nhận"
 
-#: quickbook/js/calendar-onetime.js:918
+#: quickbook/js/calendar-onetime.js:1126
 msgid "Description"
 msgstr "Mô tả"
 
-#: quickbook/js/calendar-onetime.js:922
+#: quickbook/js/calendar-onetime.js:1130
 msgid "Duration (minutes)"
 msgstr "Thời lượng (phút)"
 
-#: quickbook/js/calendar-onetime.js:923
+#: quickbook/js/calendar-onetime.js:1131
 msgid "Increments"
 msgstr "Tăng thêm"
 
-#: quickbook/js/calendar-onetime.js:927
+#: quickbook/js/calendar-onetime.js:1135
 msgid "Visibility"
 msgstr "Hiển thị"
 
-#: quickbook/js/calendar-onetime.js:928
+#: quickbook/js/calendar-onetime.js:1136
 msgid "Public – shown on profile page"
 msgstr "Công khai – hiển thị trên trang hồ sơ"
 
-#: quickbook/js/calendar-onetime.js:929
+#: quickbook/js/calendar-onetime.js:1137
 msgid "Private – only accessible via link"
 msgstr "Riêng tư – chỉ truy cập được qua liên kết"
 
-#: quickbook/js/calendar-onetime.js:934
+#: quickbook/js/calendar-onetime.js:1142
 msgid "Booking dates"
 msgstr "Các ngày nhận đặt hẹn"
 
-#: quickbook/js/calendar-onetime.js:935
+#: quickbook/js/calendar-onetime.js:1143
 msgid "Times are in {timezone}."
 msgstr "Giờ được tính theo {timezone}."
 
-#: quickbook/js/calendar-onetime.js:941
+#: quickbook/js/calendar-onetime.js:1149
 msgid "Add date"
 msgstr "Thêm ngày"
 
-#: quickbook/js/calendar-onetime.js:956
+#: quickbook/js/calendar-onetime.js:1164
 msgid "Planning restrictions"
 msgstr "Các loại trừ cho kế hoạch"
 
-#: quickbook/js/calendar-onetime.js:958
+#: quickbook/js/calendar-onetime.js:1166
 msgid "Buffer before the event"
 msgstr "Khoảng đệm trước sự kiện"
 
-#: quickbook/js/calendar-onetime.js:959
+#: quickbook/js/calendar-onetime.js:1167
 msgid "Buffer after the event"
 msgstr "Khoảng đệm sau sự kiện"
 
-#: quickbook/js/calendar-onetime.js:962
+#: quickbook/js/calendar-onetime.js:1170
 msgid "Minimum time before next slot"
 msgstr "Thời gian tối thiểu trước suất tiếp theo"
 
-#: quickbook/js/calendar-onetime.js:963
+#: quickbook/js/calendar-onetime.js:1171
 msgid "Max slots per day"
 msgstr "Số suất tối đa trong ngày"
 
-#: quickbook/js/calendar-onetime.js:967
+#: quickbook/js/calendar-onetime.js:1177
 msgid "It seems a rate limit has been reached. Please try again later."
 msgstr "Có vẻ như đã đạt đến giới hạn số lượt yêu cầu. Vui lòng thử lại sau."
 
-#: quickbook/js/calendar-onetime.js:972
+#: quickbook/js/calendar-onetime.js:1182
 msgid "Save"
 msgstr "Lưu"
 
-#: quickbook/js/calendar-onetime.js:972
+#: quickbook/js/calendar-onetime.js:1182
 msgid "Update"
 msgstr "Cập nhật"
 
-#: quickbook/js/calendar-onetime.js:983
+#: quickbook/js/calendar-onetime.js:1193
 msgid "One-time appointment schedule successfully created"
 msgstr "Đã tạo thành công lịch trình cuộc hẹn một lần"
 
-#: quickbook/js/calendar-onetime.js:983
+#: quickbook/js/calendar-onetime.js:1193
 msgid "One-time appointment schedule successfully updated"
 msgstr "Đã cập nhật thành công lịch trình cuộc hẹn một lần"
 
-#: quickbook/js/calendar-onetime.js:995
+#: quickbook/js/calendar-onetime.js:1205
 msgid "Close"
 msgstr "Đóng"
 
@@ -558,56 +594,56 @@ msgstr "Vui lòng nhập giờ hợp lệ"
 msgid "The end time must be after the start time"
 msgstr "Giờ kết thúc phải sau giờ bắt đầu"
 
-#: quickbook/lib/OneTime/OneTimeService.php:252
+#: quickbook/lib/OneTime/OneTimeService.php:278
 msgid "Please enter a name of at most 128 characters"
 msgstr "Vui lòng nhập tên dài tối đa 128 ký tự"
 
-#: quickbook/lib/OneTime/OneTimeService.php:256
+#: quickbook/lib/OneTime/OneTimeService.php:282
 msgid "The location is too long"
 msgstr "Vị trí quá dài"
 
-#: quickbook/lib/OneTime/OneTimeService.php:260
+#: quickbook/lib/OneTime/OneTimeService.php:286
 msgid "The description is too long"
 msgstr "Mô tả quá dài"
 
-#: quickbook/lib/OneTime/OneTimeService.php:265
+#: quickbook/lib/OneTime/OneTimeService.php:291
 msgid "Please enter the duration in minutes"
 msgstr "Vui lòng nhập thời lượng tính bằng phút"
 
-#: quickbook/lib/OneTime/OneTimeService.php:267
+#: quickbook/lib/OneTime/OneTimeService.php:293
 msgid "Please choose the increments"
 msgstr "Vui lòng chọn mức tăng thêm"
 
-#: quickbook/lib/OneTime/OneTimeService.php:268
+#: quickbook/lib/OneTime/OneTimeService.php:294
 msgid "Please choose the buffer before the event"
 msgstr "Vui lòng chọn khoảng đệm trước sự kiện"
 
-#: quickbook/lib/OneTime/OneTimeService.php:269
+#: quickbook/lib/OneTime/OneTimeService.php:295
 msgid "Please choose the buffer after the event"
 msgstr "Vui lòng chọn khoảng đệm sau sự kiện"
 
-#: quickbook/lib/OneTime/OneTimeService.php:270
+#: quickbook/lib/OneTime/OneTimeService.php:296
 msgid "Please choose the minimum time before the next slot"
 msgstr "Vui lòng chọn thời gian tối thiểu trước suất tiếp theo"
 
-#: quickbook/lib/OneTime/OneTimeService.php:273
+#: quickbook/lib/OneTime/OneTimeService.php:299
 msgid "Please enter the maximum number of slots per day, or leave it empty"
 msgstr "Vui lòng nhập số suất tối đa trong ngày, hoặc để trống"
 
-#: quickbook/lib/OneTime/OneTimeService.php:278
+#: quickbook/lib/OneTime/OneTimeService.php:304
 msgid "Please choose the visibility"
 msgstr "Vui lòng chọn chế độ hiển thị"
 
-#: quickbook/lib/OneTime/OneTimeService.php:284
+#: quickbook/lib/OneTime/OneTimeService.php:310
 msgid "Please choose a booking calendar"
 msgstr "Vui lòng chọn lịch dùng để đặt hẹn"
 
-#: quickbook/lib/OneTime/OneTimeService.php:288
-#: quickbook/lib/OneTime/OneTimeService.php:293
+#: quickbook/lib/OneTime/OneTimeService.php:314
+#: quickbook/lib/OneTime/OneTimeService.php:319
 msgid "Please choose the calendars to check for conflicts"
 msgstr "Vui lòng chọn các lịch cần kiểm tra xung đột"
 
-#: quickbook/lib/OneTime/OneTimeService.php:302
+#: quickbook/lib/OneTime/OneTimeService.php:328
 msgid "Each time range must fit at least one appointment"
 msgstr "Mỗi khoảng thời gian phải đủ cho ít nhất một cuộc hẹn"
 

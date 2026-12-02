@@ -164,6 +164,7 @@ dialog.qb-modal > .qb-modal__close {
 
 /* Inputs: a 1px ring, 2px with a gap when focused, like Nextcloud's text fields and selects */
 .qb-modal .qb-text-field input,
+.qb-recipients .qb-text-field input,
 .qb-modal .qb-input,
 .qb-modal .qb-select,
 .qb-modal .qb-textarea,
@@ -182,6 +183,7 @@ dialog.qb-modal > .qb-modal__close {
 }
 
 .qb-modal .qb-text-field input:focus,
+.qb-recipients .qb-text-field input:focus,
 .qb-modal .qb-input:focus,
 .qb-modal .qb-select:focus,
 .qb-modal .qb-textarea:focus,
@@ -516,4 +518,25 @@ dialog.qb-modal > .qb-modal__close {
 	.qb-modal .qb-date-row [name="date"] {
 		width: 100%;
 	}
+}
+
+/* CC and BCC, also inside the Calendar's own form */
+.qb-recipients {
+	min-width: 0;
+	margin: 0;
+	border: none;
+}
+
+.qb-recipients *,
+.qb-recipients *::before,
+.qb-recipients *::after {
+	box-sizing: border-box;
+}
+
+.qb-recipients .qb-text-field {
+	margin-top: 8px;
+}
+
+.qb-recipients .qb-text-field input:placeholder-shown:not(:focus) + label {
+	font-size: inherit;
 }

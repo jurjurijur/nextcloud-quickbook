@@ -32,7 +32,7 @@ msgstr "Не вдалося завантажити вільний час."
 msgid "Sorry, this time was just taken. Please choose another time."
 msgstr "На жаль, цей час щойно зайняли. Виберіть інший час."
 
-#: quickbook/js/booking.js:202 /work/quickbook/js/calendar-onetime.js:755
+#: quickbook/js/booking.js:202 /work/quickbook/js/calendar-onetime.js:963
 msgid "Please check your input."
 msgstr "Перевірте введені дані."
 
@@ -48,7 +48,7 @@ msgstr "Ви зробили забагато резервувань за кор�
 msgid "Something went wrong while booking. Please try again."
 msgstr "Під час резервування щось пішло не так. Спробуйте ще раз."
 
-#: quickbook/js/booking.js:217 /work/quickbook/js/calendar-onetime.js:764
+#: quickbook/js/booking.js:217 /work/quickbook/js/calendar-onetime.js:972
 msgid "Could not reach the server. Please check your connection and try again."
 msgstr "Не вдалося з’єднатися із сервером. Перевірте з’єднання та спробуйте ще раз."
 
@@ -160,7 +160,7 @@ msgstr "Дата"
 msgid "Time"
 msgstr "Час"
 
-#: quickbook/js/booking.js:404 /work/quickbook/js/calendar-onetime.js:900
+#: quickbook/js/booking.js:404 quickbook/js/calendar-onetime.js:1108
 msgid "Location"
 msgstr "Місце"
 
@@ -204,7 +204,7 @@ msgstr "Продовжити на стандартній сторінці рез
 msgid "Please try again later."
 msgstr "Спробуйте пізніше."
 
-#: quickbook/js/calendar-onetime.js:148 quickbook/js/calendar-onetime.js:162
+#: quickbook/js/calendar-onetime.js:152 quickbook/js/calendar-onetime.js:166
 msgid "{duration} minute"
 msgid_plural "{duration} minutes"
 msgstr[0] "{duration} хвилина"
@@ -212,7 +212,7 @@ msgstr[1] "{duration} хвилини"
 msgstr[2] "{duration} хвилин"
 msgstr[3] "{duration} хвилин"
 
-#: quickbook/js/calendar-onetime.js:152
+#: quickbook/js/calendar-onetime.js:156
 msgid "{duration} week"
 msgid_plural "{duration} weeks"
 msgstr[0] "{duration} тиждень"
@@ -220,7 +220,7 @@ msgstr[1] "{duration} тижні"
 msgstr[2] "{duration} тижнів"
 msgstr[3] "{duration} тижнів"
 
-#: quickbook/js/calendar-onetime.js:156
+#: quickbook/js/calendar-onetime.js:160
 msgid "{duration} day"
 msgid_plural "{duration} days"
 msgstr[0] "{duration} день"
@@ -228,7 +228,7 @@ msgstr[1] "{duration} дні"
 msgstr[2] "{duration} днів"
 msgstr[3] "{duration} днів"
 
-#: quickbook/js/calendar-onetime.js:160
+#: quickbook/js/calendar-onetime.js:164
 msgid "{duration} hour"
 msgid_plural "{duration} hours"
 msgstr[0] "{duration} година"
@@ -236,63 +236,102 @@ msgstr[1] "{duration} години"
 msgstr[2] "{duration} годин"
 msgstr[3] "{duration} годин"
 
-#: quickbook/js/calendar-onetime.js:262 quickbook/lib/Health/HealthText.php:25
+#: quickbook/js/calendar-onetime.js:266 quickbook/lib/Health/HealthText.php:25
 msgid "One-time appointment schedules"
 msgstr "Одноразові графіки зустрічей"
 
-#: quickbook/js/calendar-onetime.js:305
+#: quickbook/js/calendar-onetime.js:309
 msgid "Actions"
 msgstr "Дії"
 
-#: quickbook/js/calendar-onetime.js:364 quickbook/js/calendar-onetime.js:985
+#: quickbook/js/calendar-onetime.js:368 quickbook/js/calendar-onetime.js:1195
 msgid "Preview"
 msgstr "Перегляд"
 
-#: quickbook/js/calendar-onetime.js:365 quickbook/js/calendar-onetime.js:986
+#: quickbook/js/calendar-onetime.js:369 quickbook/js/calendar-onetime.js:1196
 msgid "Copy link"
 msgstr "Копіювати посилання"
 
-#: quickbook/js/calendar-onetime.js:366
+#: quickbook/js/calendar-onetime.js:370
 msgid "Duplicate"
 msgstr "Дублювати"
 
-#: quickbook/js/calendar-onetime.js:367
+#: quickbook/js/calendar-onetime.js:371
 msgid "Edit"
 msgstr "Редагувати"
 
-#: quickbook/js/calendar-onetime.js:368
+#: quickbook/js/calendar-onetime.js:372
 msgid "Delete"
 msgstr "Вилучити"
 
-#: quickbook/js/calendar-onetime.js:412
+#: quickbook/js/calendar-onetime.js:416
 msgid "Appointment link was copied to clipboard"
 msgstr "Посилання на зустріч скопійовано до буфера обміну"
 
-#: quickbook/js/calendar-onetime.js:414
+#: quickbook/js/calendar-onetime.js:418
 msgid "Appointment link could not be copied to clipboard"
 msgstr "Не вдалося скопіювати посилання на зустріч до буфера обміну"
 
-#: quickbook/js/calendar-onetime.js:427
+#: quickbook/js/calendar-onetime.js:431
 msgid "Could not delete the appointment schedule"
 msgstr "Не вдалося вилучити графік зустрічей"
 
-#: quickbook/js/calendar-onetime.js:533
+#: quickbook/js/calendar-onetime.js:540
 msgid "Remove {calendar}"
 msgstr "Вилучити календар {calendar}"
 
-#: quickbook/js/calendar-onetime.js:662
+#: quickbook/js/calendar-onetime.js:675
+#: quickbook/lib/Service/CopyRecipientsService.php:211
+msgid "You can enter at most %n address"
+msgid_plural "You can enter at most %n addresses"
+msgstr[0] "Можна зазначити не більше %n адреси"
+msgstr[1] "Можна зазначити не більше %n адрес"
+msgstr[2] "Можна зазначити не більше %n адрес"
+msgstr[3] "Можна зазначити не більше %n адреси"
+
+#: quickbook/js/calendar-onetime.js:679
+#: quickbook/lib/Service/CopyRecipientsService.php:48
+msgid "Please enter valid CC email addresses, separated by commas"
+msgstr "Зазначте дійсні адреси ел. пошти в полі «Копія» через кому"
+
+#: quickbook/js/calendar-onetime.js:680
+#: quickbook/lib/Service/CopyRecipientsService.php:49
+msgid "Please enter valid BCC email addresses, separated by commas"
+msgstr "Зазначте дійсні адреси ел. пошти в полі «Прихована копія» через кому"
+
+#: quickbook/js/calendar-onetime.js:700
+msgid "Booking confirmation email"
+msgstr "Лист із підтвердженням бронювання"
+
+#: quickbook/js/calendar-onetime.js:701
+msgid "These addresses also receive the confirmation email sent to the person who books. CC addresses are visible to that person, BCC addresses are not. They are never shown on the booking page. Separate several addresses with commas."
+msgstr "Ці адреси також отримують лист із підтвердженням, який надсилається особі, що бронює. Адреси в «Копії» видно цій особі, адреси в «Прихованій копії» — ні. Вони ніколи не показуються на сторінці бронювання. Розділяйте адреси комами."
+
+#: quickbook/js/calendar-onetime.js:702
+msgid "CC"
+msgstr "Копія"
+
+#: quickbook/js/calendar-onetime.js:703
+msgid "BCC"
+msgstr "Прихована копія"
+
+#: quickbook/js/calendar-onetime.js:809 quickbook/js/calendar-onetime.js:811
+msgid "The appointment schedule was saved, but its CC and BCC addresses were not."
+msgstr "Графік зустрічей збережено, але адреси копії та прихованої копії — ні."
+
+#: quickbook/js/calendar-onetime.js:862
 msgid "One-time appointment schedules could not be loaded. Please try again later."
 msgstr "Не вдалося завантажити одноразові графіки зустрічей. Спробуйте пізніше."
 
-#: quickbook/js/calendar-onetime.js:759
+#: quickbook/js/calendar-onetime.js:967
 msgid "One-time appointment schedules are temporarily unavailable."
 msgstr "Одноразові графіки зустрічей тимчасово недоступні."
 
-#: quickbook/js/calendar-onetime.js:761
+#: quickbook/js/calendar-onetime.js:969
 msgid "Could not save. Please try again."
 msgstr "Не вдалося зберегти. Спробуйте ще раз."
 
-#: quickbook/js/calendar-onetime.js:783
+#: quickbook/js/calendar-onetime.js:991
 msgid "{count} slot"
 msgid_plural "{count} slots"
 msgstr[0] "{count} часовий проміжок"
@@ -300,135 +339,135 @@ msgstr[1] "{count} часові проміжки"
 msgstr[2] "{count} часових проміжків"
 msgstr[3] "{count} часових проміжків"
 
-#: quickbook/js/calendar-onetime.js:794
+#: quickbook/js/calendar-onetime.js:1002
 msgid "Date {number}"
 msgstr "Дата {number}"
 
-#: quickbook/js/calendar-onetime.js:798
+#: quickbook/js/calendar-onetime.js:1006
 msgid "{date}: from"
 msgstr "{date}: початок"
 
-#: quickbook/js/calendar-onetime.js:799
+#: quickbook/js/calendar-onetime.js:1007
 msgid "to"
 msgstr "до"
 
-#: quickbook/js/calendar-onetime.js:800
+#: quickbook/js/calendar-onetime.js:1008
 msgid "{date}: to"
 msgstr "{date}: завершення"
 
-#: quickbook/js/calendar-onetime.js:804
+#: quickbook/js/calendar-onetime.js:1012
 msgid "Delete {date}"
 msgstr "Вилучити: {date}"
 
-#: quickbook/js/calendar-onetime.js:823
+#: quickbook/js/calendar-onetime.js:1031
 msgid "Calendars to check for conflicts"
 msgstr "Календарі для перевірки на конфлікти"
 
-#: quickbook/js/calendar-onetime.js:838
+#: quickbook/js/calendar-onetime.js:1046
 msgid "Booking calendar"
 msgstr "Календар для резервувань"
 
-#: quickbook/js/calendar-onetime.js:894
+#: quickbook/js/calendar-onetime.js:1102
 msgid "Create one-time appointment schedule"
 msgstr "Створити одноразовий графік зустрічей"
 
-#: quickbook/js/calendar-onetime.js:894
+#: quickbook/js/calendar-onetime.js:1102
 msgid "Edit one-time appointment schedule"
 msgstr "Редагувати одноразовий графік зустрічей"
 
-#: quickbook/js/calendar-onetime.js:896
+#: quickbook/js/calendar-onetime.js:1104
 msgid "You need a calendar you can write to, to take appointments."
 msgstr "Щоб приймати резервування зустрічей, потрібен календар із правом запису."
 
-#: quickbook/js/calendar-onetime.js:899
+#: quickbook/js/calendar-onetime.js:1107
 msgid "Appointment name"
 msgstr "Назва зустрічі"
 
-#: quickbook/js/calendar-onetime.js:905
+#: quickbook/js/calendar-onetime.js:1113
 msgid "Create a Talk room"
 msgstr "Створити кімнату для розмов Talk"
 
-#: quickbook/js/calendar-onetime.js:914
+#: quickbook/js/calendar-onetime.js:1122
 msgid "A unique link will be generated for every booked appointment and sent via the confirmation email"
 msgstr "Унікальне посилання буде згенеровано для кожної заброньованої зустрічі та надіслано на електронну пошту з підтвердженням."
 
-#: quickbook/js/calendar-onetime.js:918
+#: quickbook/js/calendar-onetime.js:1126
 msgid "Description"
 msgstr "Опис"
 
-#: quickbook/js/calendar-onetime.js:922
+#: quickbook/js/calendar-onetime.js:1130
 msgid "Duration (minutes)"
 msgstr "Тривалість (хв.)"
 
-#: quickbook/js/calendar-onetime.js:923
+#: quickbook/js/calendar-onetime.js:1131
 msgid "Increments"
 msgstr "Крок"
 
-#: quickbook/js/calendar-onetime.js:927
+#: quickbook/js/calendar-onetime.js:1135
 msgid "Visibility"
 msgstr "Видимість"
 
-#: quickbook/js/calendar-onetime.js:928
+#: quickbook/js/calendar-onetime.js:1136
 msgid "Public – shown on profile page"
 msgstr "Публічне – показуватиметься на сторінці профілю"
 
-#: quickbook/js/calendar-onetime.js:929
+#: quickbook/js/calendar-onetime.js:1137
 msgid "Private – only accessible via link"
 msgstr "Приватне – доступне тільки за посиланням"
 
-#: quickbook/js/calendar-onetime.js:934
+#: quickbook/js/calendar-onetime.js:1142
 msgid "Booking dates"
 msgstr "Дати для резервування"
 
-#: quickbook/js/calendar-onetime.js:935
+#: quickbook/js/calendar-onetime.js:1143
 msgid "Times are in {timezone}."
 msgstr "Час зазначено в часовому поясі {timezone}."
 
-#: quickbook/js/calendar-onetime.js:941
+#: quickbook/js/calendar-onetime.js:1149
 msgid "Add date"
 msgstr "Додати дату"
 
-#: quickbook/js/calendar-onetime.js:956
+#: quickbook/js/calendar-onetime.js:1164
 msgid "Planning restrictions"
 msgstr "Обмеження планування"
 
-#: quickbook/js/calendar-onetime.js:958
+#: quickbook/js/calendar-onetime.js:1166
 msgid "Buffer before the event"
 msgstr "Час перед подією"
 
-#: quickbook/js/calendar-onetime.js:959
+#: quickbook/js/calendar-onetime.js:1167
 msgid "Buffer after the event"
 msgstr "Час після події"
 
-#: quickbook/js/calendar-onetime.js:962
+#: quickbook/js/calendar-onetime.js:1170
 msgid "Minimum time before next slot"
 msgstr "Мінімальний час перед наступним часовим проміжком"
 
-#: quickbook/js/calendar-onetime.js:963
+#: quickbook/js/calendar-onetime.js:1171
 msgid "Max slots per day"
 msgstr "Максимальна кількість часових проміжків на день"
 
-#: quickbook/js/calendar-onetime.js:967
+#: quickbook/js/calendar-onetime.js:1177
 msgid "It seems a rate limit has been reached. Please try again later."
 msgstr "Схоже, що вичерпано максимальну кількість спроб. Спробуйте пізніше."
 
-#: quickbook/js/calendar-onetime.js:972
+#: quickbook/js/calendar-onetime.js:1182
 msgid "Save"
 msgstr "Зберегти"
 
-#: quickbook/js/calendar-onetime.js:972
+#: quickbook/js/calendar-onetime.js:1182
 msgid "Update"
 msgstr "Оновити"
 
-#: quickbook/js/calendar-onetime.js:983
+#: quickbook/js/calendar-onetime.js:1193
 msgid "One-time appointment schedule successfully created"
 msgstr "Одноразовий графік зустрічей успішно створено"
 
-#: quickbook/js/calendar-onetime.js:983
+#: quickbook/js/calendar-onetime.js:1193
 msgid "One-time appointment schedule successfully updated"
 msgstr "Одноразовий графік зустрічей успішно оновлено"
 
-#: quickbook/js/calendar-onetime.js:995
+#: quickbook/js/calendar-onetime.js:1205
 msgid "Close"
 msgstr "Закрити"
 
@@ -573,56 +612,56 @@ msgstr "Зазначте дійсний час"
 msgid "The end time must be after the start time"
 msgstr "Час завершення має бути пізнішим за час початку"
 
-#: quickbook/lib/OneTime/OneTimeService.php:252
+#: quickbook/lib/OneTime/OneTimeService.php:278
 msgid "Please enter a name of at most 128 characters"
 msgstr "Зазначте назву завдовжки не більше 128 символів"
 
-#: quickbook/lib/OneTime/OneTimeService.php:256
+#: quickbook/lib/OneTime/OneTimeService.php:282
 msgid "The location is too long"
 msgstr "Назва місця задовга"
 
-#: quickbook/lib/OneTime/OneTimeService.php:260
+#: quickbook/lib/OneTime/OneTimeService.php:286
 msgid "The description is too long"
 msgstr "Опис задовгий"
 
-#: quickbook/lib/OneTime/OneTimeService.php:265
+#: quickbook/lib/OneTime/OneTimeService.php:291
 msgid "Please enter the duration in minutes"
 msgstr "Зазначте тривалість у хвилинах"
 
-#: quickbook/lib/OneTime/OneTimeService.php:267
+#: quickbook/lib/OneTime/OneTimeService.php:293
 msgid "Please choose the increments"
 msgstr "Виберіть крок"
 
-#: quickbook/lib/OneTime/OneTimeService.php:268
+#: quickbook/lib/OneTime/OneTimeService.php:294
 msgid "Please choose the buffer before the event"
 msgstr "Виберіть час перед подією"
 
-#: quickbook/lib/OneTime/OneTimeService.php:269
+#: quickbook/lib/OneTime/OneTimeService.php:295
 msgid "Please choose the buffer after the event"
 msgstr "Виберіть час після події"
 
-#: quickbook/lib/OneTime/OneTimeService.php:270
+#: quickbook/lib/OneTime/OneTimeService.php:296
 msgid "Please choose the minimum time before the next slot"
 msgstr "Виберіть мінімальний час перед наступним часовим проміжком"
 
-#: quickbook/lib/OneTime/OneTimeService.php:273
+#: quickbook/lib/OneTime/OneTimeService.php:299
 msgid "Please enter the maximum number of slots per day, or leave it empty"
 msgstr "Зазначте максимальну кількість часових проміжків на день або залиште поле порожнім"
 
-#: quickbook/lib/OneTime/OneTimeService.php:278
+#: quickbook/lib/OneTime/OneTimeService.php:304
 msgid "Please choose the visibility"
 msgstr "Виберіть видимість"
 
-#: quickbook/lib/OneTime/OneTimeService.php:284
+#: quickbook/lib/OneTime/OneTimeService.php:310
 msgid "Please choose a booking calendar"
 msgstr "Виберіть календар для резервувань"
 
-#: quickbook/lib/OneTime/OneTimeService.php:288
-#: quickbook/lib/OneTime/OneTimeService.php:293
+#: quickbook/lib/OneTime/OneTimeService.php:314
+#: quickbook/lib/OneTime/OneTimeService.php:319
 msgid "Please choose the calendars to check for conflicts"
 msgstr "Виберіть календарі для перевірки на конфлікти"
 
-#: quickbook/lib/OneTime/OneTimeService.php:302
+#: quickbook/lib/OneTime/OneTimeService.php:328
 msgid "Each time range must fit at least one appointment"
 msgstr "У кожен діапазон часу має вміщатися принаймні одна зустріч"
 

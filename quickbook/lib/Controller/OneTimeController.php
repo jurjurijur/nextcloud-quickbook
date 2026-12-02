@@ -76,7 +76,7 @@ class OneTimeController extends Controller {
 		foreach ([
 			'name', 'description', 'location', 'createTalkRoom',
 			'lengthMinutes', 'incrementMinutes', 'calendarUri', 'conflictCalendarUris', 'visibility',
-			'timezone', 'days',
+			'timezone', 'days', 'cc', 'bcc',
 			'preparationMinutes', 'followupMinutes', 'timeBeforeNextSlotMinutes', 'dailyMax',
 		] as $key) {
 			$input[$key] = $this->request->getParam($key);

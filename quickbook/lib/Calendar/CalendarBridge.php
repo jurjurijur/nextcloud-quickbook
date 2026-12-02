@@ -283,10 +283,10 @@ class CalendarBridge {
 	}
 
 	/**
-	 * Schedule token and times of a booking from the Calendar's "before appointment booked" event.
+	 * Schedule token, times and email address of a booking from the Calendar's "before appointment booked" event.
 	 * Works while the integration is switched off, so the Calendar's own page is covered too.
 	 *
-	 * @return array{token: string, start: int, end: int}|null null when it is not that event or it looks different
+	 * @return array{token: string, start: int, end: int, email: ?string}|null null when it is not that event or it looks different
 	 */
 	public function bookingFromEvent(object $event): ?array {
 		try {
@@ -297,10 +297,11 @@ class CalendarBridge {
 			$token = $event->getConfig()->getToken();
 			$start = $booking->getStart();
 			$end = $booking->getEnd();
+			$email = $booking->getEmail();
 			if (!is_string($token) || !is_numeric($start) || !is_numeric($end)) {
 				return null;
 			}
-			return ['token' => $token, 'start' => (int)$start, 'end' => (int)$end];
+			return ['token' => $token, 'start' => (int)$start, 'end' => (int)$end, 'email' => is_string($email) ? $email : null];
 		} catch (\Throwable) {
 			return null;
 		}

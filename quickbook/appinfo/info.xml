@@ -456,7 +456,7 @@ Khách chọn ngày và giờ, nhập thông tin, xem lại và xác nhận ngay
 * 一次性預約時間表：在選定的一個或多個日期（例如親師座談會）提供預約，而非每週重複。可在日曆應用程式的「一次性預約時間表」下建立。
 * 內建依訪客與依電子郵件地址計算的預約次數限制。
 * 自我檢查：每次日曆或 Nextcloud 更新後驗證是否仍能正常運作，並在發生問題時讓預約連結顯示標準的日曆預約頁面。]]></description>
-	<version>0.6.4</version>
+	<version>0.7.0</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author>jurien</author>
 	<namespace>QuickBook</namespace>

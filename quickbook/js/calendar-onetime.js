@@ -7,7 +7,10 @@
  *    and behaves the same (actions: Preview, Copy link, Duplicate, Edit, Delete),
  *  - hides one-time schedules from the Calendar's own list,
  *  - opens an editor modelled on the Calendar's "Create appointment schedule" form, with dates
- *    instead of weekly availability.
+ *    instead of weekly availability,
+ *  - adds CC and BCC fields for the booking confirmation email to both that editor and the
+ *    Calendar's own form; the Calendar saves its form, then these fields are saved with the id
+ *    it answers with.
  * When the Calendar's page looks different than expected, nothing is added and the Calendar
  * works as before.
  */
@@ -19,6 +22,7 @@
 	const t = (app, text, vars) => window.t(app, text, vars, undefined, { escape: false })
 	const n = (app, singular, plural, count, vars) => window.n(app, singular, plural, count, vars, { escape: false })
 	const apiUrl = window.OC.generateUrl('/apps/quickbook/api/v1/one-time')
+	const recipientsUrl = window.OC.generateUrl('/apps/quickbook/api/v1/recipients')
 	// Talk publishes whether this user may start conversations; without it there is no Talk option
 	const talkCanCreate = (() => {
 		try {
@@ -442,8 +446,11 @@
 		const isDuplicate = item.querySelector('.content-duplicate-icon')
 		const calendarMenu = item.closest('[role="menu"]')
 		const link = (isEdit || isDuplicate) ? calendarMenu.querySelector(BOOKING_LINK) : null
-		const schedule = link ? scheduleForToken(new URL(link.href, window.location.href).pathname.split('/').filter(Boolean).pop()) : null
+		const token = link ? new URL(link.href, window.location.href).pathname.split('/').filter(Boolean).pop() : null
+		const schedule = token ? scheduleForToken(token) : null
 		if (!schedule) {
+			// A weekly schedule: the Calendar's own form opens, with the CC/BCC fields of this one
+			calendarFormContext = token ? { token, at: Date.now() } : null
 			return
 		}
 		event.preventDefault()
@@ -652,6 +659,199 @@
 		return box
 	}
 
+	// ---------------------------------------------------------------- CC and BCC
+
+	const MAX_RECIPIENTS = 10
+
+	/** Addresses typed in a field, separated by commas, semicolons or spaces */
+	function splitAddresses(text) {
+		return String(text || '').split(/[,;\s]+/).map((address) => address.trim()).filter(Boolean)
+	}
+
+	/** Error text for a CC or BCC field, empty when it looks fine (the server checks it properly) */
+	function addressError(text, kind) {
+		const addresses = splitAddresses(text)
+		if (addresses.length > MAX_RECIPIENTS) {
+			return n('quickbook', 'You can enter at most %n address', 'You can enter at most %n addresses', MAX_RECIPIENTS)
+		}
+		if (addresses.some((address) => !/^[^\s@<>]+@[^\s@<>]+$/.test(address))) {
+			return kind === 'cc'
+				? t('quickbook', 'Please enter valid CC email addresses, separated by commas')
+				: t('quickbook', 'Please enter valid BCC email addresses, separated by commas')
+		}
+		return ''
+	}
+
+	/**
+	 * Fieldset with the CC and BCC fields, for both editors. Never shown on the booking page.
+	 * onInput is called with the field's name and value on every change.
+	 */
+	function recipientsFieldset({ cc, bcc, onInput }) {
+		const hintId = nextId('recipients-hint')
+		const fieldset = h('fieldset', {
+			class: 'qb-recipients',
+			oninput: (event) => {
+				if (event.target.name === 'cc' || event.target.name === 'bcc') {
+					event.target.setCustomValidity('')
+					onInput?.(event.target.name, event.target.value)
+				}
+			},
+		},
+		h('header', {}, h('h3', {}, t('quickbook', 'Booking confirmation email'))),
+		h('p', { class: 'qb-hint', id: hintId }, t('quickbook', 'These addresses also receive the confirmation email sent to the person who books. CC addresses are visible to that person, BCC addresses are not. They are never shown on the booking page. Separate several addresses with commas.')),
+		textField({ name: 'cc', label: t('quickbook', 'CC'), value: cc, maxlength: 2600 }),
+		textField({ name: 'bcc', label: t('quickbook', 'BCC'), value: bcc, maxlength: 2600 }),
+		)
+		fieldset.querySelectorAll('input').forEach((input) => {
+			input.setAttribute('type', 'text')
+			input.setAttribute('autocomplete', 'off')
+			input.setAttribute('spellcheck', 'false')
+			input.setAttribute('aria-describedby', hintId)
+		})
+		return fieldset
+	}
+
+	/** Marks invalid CC/BCC fields with the browser's own message; true when both are fine */
+	function checkRecipientFields(container) {
+		let valid = true
+		for (const kind of ['cc', 'bcc']) {
+			const input = container.querySelector(`[name="${kind}"]`)
+			if (!input) {
+				continue
+			}
+			const message = addressError(input.value, kind)
+			input.setCustomValidity(message)
+			if (message && valid) {
+				valid = false
+				input.reportValidity()
+			}
+		}
+		return valid
+	}
+
+	// ---------------------------------------------------------------- Calendar's own form
+
+	/** Set when an entry's Edit or Duplicate is clicked in the Calendar's list: which schedule its form shows */
+	let calendarFormContext = null
+	/** The Calendar's form currently showing the CC/BCC fields */
+	let calendarForm = null
+
+	// "Create new" in the Calendar's own list caption: a new schedule, empty fields
+	document.addEventListener('click', (event) => {
+		const target = event.target instanceof Element ? event.target : null
+		if (target?.closest(`${CALENDAR_LIST} .appointment-config-list__caption button`)) {
+			calendarFormContext = { token: null, at: Date.now() }
+		}
+	}, true)
+
+	/** Adds the CC/BCC fields to the Calendar's form when it opens, forgets them when it closes */
+	function syncCalendarForm() {
+		const form = [...document.querySelectorAll('.appointment-config-modal__form')].find((node) => !node.closest('.qb-modal'))
+		if (!form) {
+			calendarForm = null
+			return
+		}
+		if (calendarForm?.form === form) {
+			if (!form.contains(calendarForm.fieldset)) {
+				// Re-rendered by the Calendar: put the fields back with what was typed
+				form.append(calendarForm.fieldset)
+			}
+			return
+		}
+		const context = calendarFormContext
+		calendarFormContext = null
+		// Only for a form opened through a click seen just now: otherwise the fields could show
+		// nothing for a schedule that has addresses, and saving would remove them
+		if (!data || !context || Date.now() - context.at > 10000) {
+			calendarForm = null
+			return
+		}
+		const known = context.token ? data.recipients?.[context.token] : null
+		const values = {
+			cc: (known?.cc || []).join(', '),
+			bcc: (known?.bcc || []).join(', '),
+		}
+		const fieldset = recipientsFieldset({
+			...values,
+			onInput: (name, value) => {
+				values[name] = value
+			},
+		})
+		form.append(fieldset)
+		calendarForm = { form, fieldset, values }
+	}
+
+	// The Calendar's Save/Update button: check the addresses before the Calendar saves anything
+	document.addEventListener('click', (event) => {
+		const target = event.target instanceof Element ? event.target : null
+		const submit = target?.closest('.appointment-config-modal__submit-button')
+		if (!submit || submit.closest('.qb-modal') || !calendarForm || !document.contains(calendarForm.fieldset)) {
+			return
+		}
+		if (!checkRecipientFields(calendarForm.fieldset)) {
+			event.preventDefault()
+			event.stopImmediatePropagation()
+		}
+	}, true)
+
+	async function saveCalendarRecipients(id, values) {
+		const payload = { cc: splitAddresses(values.cc), bcc: splitAddresses(values.bcc) }
+		try {
+			const { response, body } = await request('PUT', `${recipientsUrl}/${id}`, payload)
+			if (response.ok) {
+				if (data) {
+					data.recipients = data.recipients || {}
+					data.recipients[body.token] = { cc: body.cc, bcc: body.bcc }
+				}
+				return
+			}
+			const reason = response.status === 422 && body.message ? ` ${body.message}` : ''
+			toast('error', t('quickbook', 'The appointment schedule was saved, but its CC and BCC addresses were not.') + reason)
+		} catch (e) {
+			toast('error', t('quickbook', 'The appointment schedule was saved, but its CC and BCC addresses were not.'))
+		}
+	}
+
+	/**
+	 * Watches the Calendar's own requests that save a schedule (it uses XMLHttpRequest), only to
+	 * learn the id of the schedule it saved. The requests themselves are not changed.
+	 */
+	function watchCalendarSaves() {
+		const pattern = /\/apps\/calendar\/v1\/appointment_configs(?:\/(\d+))?\/?$/
+		const open = XMLHttpRequest.prototype.open
+		const send = XMLHttpRequest.prototype.send
+		XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+			try {
+				const path = new URL(String(url), window.location.href).pathname
+				const match = pattern.exec(path)
+				const verb = String(method).toUpperCase()
+				this.qbCalendarSave = match && ((verb === 'POST' && !match[1]) || (verb === 'PUT' && match[1])) ? true : undefined
+			} catch (e) {
+				this.qbCalendarSave = undefined
+			}
+			return open.call(this, method, url, ...rest)
+		}
+		XMLHttpRequest.prototype.send = function (...args) {
+			if (this.qbCalendarSave && calendarForm && document.contains(calendarForm.fieldset)) {
+				const values = { ...calendarForm.values }
+				this.addEventListener('load', () => {
+					if (this.status < 200 || this.status >= 300) {
+						return
+					}
+					let id = null
+					try {
+						id = JSON.parse(this.responseText)?.data?.id ?? null
+					} catch (e) {
+					}
+					if (Number.isInteger(id)) {
+						saveCalendarRecipients(id, values)
+					}
+				})
+			}
+			return send.apply(this, args)
+		}
+	}
+
 	// ---------------------------------------------------------------- editor
 
 	async function openEditor(schedule, duplicate) {
@@ -681,6 +881,8 @@
 			followupMinutes: schedule?.followupMinutes || 0,
 			timeBeforeNextSlotMinutes: schedule?.timeBeforeNextSlotMinutes || 0,
 			dailyMax: schedule?.dailyMax ?? null,
+			cc: (schedule?.cc || []).join(', '),
+			bcc: (schedule?.bcc || []).join(', '),
 		}
 		let enablePreparation = form.preparationMinutes > 0
 		let enableFollowup = form.followupMinutes > 0
@@ -734,11 +936,17 @@
 			form.followupMinutes = enableFollowup ? Number(value('followupMinutes')) : 0
 			form.timeBeforeNextSlotMinutes = Number(value('timeBeforeNextSlotMinutes'))
 			form.dailyMax = number('dailyMax')
+			form.cc = value('cc')
+			form.bcc = value('bcc')
+		}
+
+		function payload() {
+			return { ...form, cc: splitAddresses(form.cc), bcc: splitAddresses(form.bcc) }
 		}
 
 		async function save() {
 			readFields()
-			if (!dialog.querySelector('form').reportValidity()) {
+			if (!checkRecipientFields(dialog) || !dialog.querySelector('form').reportValidity()) {
 				return
 			}
 			saving = true
@@ -747,8 +955,8 @@
 			render()
 			try {
 				const { response, body } = isNew
-					? await request('POST', apiUrl, form)
-					: await request('PUT', `${apiUrl}/${schedule.id}`, form)
+					? await request('POST', apiUrl, payload())
+					: await request('PUT', `${apiUrl}/${schedule.id}`, payload())
 				if (response.ok) {
 					saved = body.schedule
 				} else if (response.status === 422) {
@@ -964,6 +1172,8 @@
 				),
 			),
 
+			recipientsFieldset({ cc: form.cc, bcc: form.bcc }),
+
 			rateLimited ? h('p', { class: 'qb-note qb-note--warning', role: 'alert' }, t('quickbook', 'It seems a rate limit has been reached. Please try again later.')) : null,
 			button({
 				variant: 'primary',
@@ -1033,6 +1243,22 @@
 		}
 	}
 
+	/** The Calendar opens its form in a modal at the end of the page */
+	function watchCalendarForm() {
+		let pending = false
+		new MutationObserver(() => {
+			if (!pending) {
+				pending = true
+				requestAnimationFrame(() => {
+					pending = false
+					syncCalendarForm()
+				})
+			}
+		}).observe(document.body, { childList: true, subtree: true })
+	}
+
 	load().catch(() => {})
 	watch()
+	watchCalendarSaves()
+	watchCalendarForm()
 })()

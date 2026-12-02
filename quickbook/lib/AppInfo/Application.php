@@ -7,6 +7,7 @@ namespace OCA\QuickBook\AppInfo;
 use OCA\QuickBook\Calendar\ContractCheck;
 use OCA\QuickBook\Listener\BookingGuardListener;
 use OCA\QuickBook\Listener\CalendarPageListener;
+use OCA\QuickBook\Listener\ConfirmationCopyListener;
 use OCA\QuickBook\Listener\UserDeletedListener;
 use OCA\QuickBook\Middleware\CalendarLinkMiddleware;
 use OCA\QuickBook\Notification\Notifier;
@@ -15,6 +16,7 @@ use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use OCP\AppFramework\Http\Events\BeforeTemplateRenderedEvent;
+use OCP\Mail\Events\BeforeMessageSent;
 use OCP\User\Events\UserDeletedEvent;
 
 class Application extends App implements IBootstrap {
@@ -32,6 +34,9 @@ class Application extends App implements IBootstrap {
 		$context->registerEventListener(BeforeTemplateRenderedEvent::class, CalendarPageListener::class);
 		$context->registerEventListener(ContractCheck::BOOKED_EVENT, BookingGuardListener::class);
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
+		// CC and BCC of the booking confirmation email, also on the Calendar's own booking page
+		$context->registerEventListener(ContractCheck::BOOKED_EVENT, ConfirmationCopyListener::class);
+		$context->registerEventListener(BeforeMessageSent::class, ConfirmationCopyListener::class);
 	}
 
 	public function boot(IBootContext $context): void {

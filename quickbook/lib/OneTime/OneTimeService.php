@@ -15,6 +15,7 @@ use OCA\QuickBook\Exception\CalendarUnavailableException;
 use OCA\QuickBook\Exception\ScheduleNotFoundException;
 use OCA\QuickBook\Exception\TemporaryFailureException;
 use OCA\QuickBook\Exception\ValidationException;
+use OCA\QuickBook\Service\CopyRecipientsService;
 use OCA\QuickBook\Service\Input;
 use OCP\App\IAppManager;
 use OCP\Calendar\ICalendarIsWritable;
@@ -49,6 +50,7 @@ class OneTimeService {
 	public function __construct(
 		private CalendarBridge $calendar,
 		private OneTimeScheduleMapper $mapper,
+		private CopyRecipientsService $recipients,
 		private IManager $calendarManager,
 		private IURLGenerator $urlGenerator,
 		private IAppManager $appManager,
@@ -110,7 +112,8 @@ class OneTimeService {
 
 	/**
 	 * The user's one-time schedules, the names of their other schedules (the Calendar app lists
-	 * those itself) and the choices for the form. Forgets one-time dates of deleted schedules.
+	 * those itself), the CC/BCC addresses of all their schedules and the choices for the form.
+	 * Forgets one-time dates and addresses of deleted schedules.
 	 *
 	 * @return array<string, mixed>
 	 * @throws CalendarUnavailableException|TemporaryFailureException
@@ -123,7 +126,9 @@ class OneTimeService {
 
 		$oneTime = [];
 		$otherNames = [];
-		foreach ($this->calendar->findSchedulesForUser($userId) as $schedule) {
+		$schedules = $this->calendar->findSchedulesForUser($userId);
+		$recipients = $this->recipients->listForUser($userId, array_map(static fn (Schedule $s): string => $s->token, $schedules));
+		foreach ($schedules as $schedule) {
 			$row = $rowsByToken[$schedule->token] ?? null;
 			unset($rowsByToken[$schedule->token]);
 			if ($row === null) {
@@ -136,7 +141,7 @@ class OneTimeService {
 				$this->logger->error('Quick Booking found invalid dates for one-time schedule ' . $schedule->id, ['app' => Application::APP_ID, 'exception' => $e]);
 				continue;
 			}
-			$oneTime[] = $this->serialize($this->ensureDateWindow($schedule, $dates), $dates);
+			$oneTime[] = $this->serialize($this->ensureDateWindow($schedule, $dates), $dates, $recipients[$schedule->token] ?? null);
 		}
 		// Deleted in the Calendar app
 		foreach ($rowsByToken as $row) {
@@ -146,6 +151,8 @@ class OneTimeService {
 		return [
 			'schedules' => $oneTime,
 			'otherNames' => $otherNames,
+			// By token: the Calendar's own editor shows the addresses of weekly schedules
+			'recipients' => (object)$recipients,
 			'calendars' => $this->calendars($userId),
 			'talk' => $this->hasTalk($userId),
 			'choices' => [
@@ -163,6 +170,7 @@ class OneTimeService {
 	 */
 	public function create(string $userId, array $input): array {
 		[$draft, $dates] = $this->parse($userId, $input, null);
+		$recipients = $this->recipients->parse($input['cc'] ?? null, $input['bcc'] ?? null);
 		$schedule = $this->calendar->createSchedule($userId, $draft);
 
 		$row = new OneTimeSchedule();
@@ -178,7 +186,8 @@ class OneTimeService {
 			$this->logger->error('Quick Booking created schedule ' . $schedule->id . ' but could not store its dates', ['app' => Application::APP_ID, 'exception' => $e]);
 			throw new TemporaryFailureException('Could not store the dates', 0, $e);
 		}
-		return $this->serialize($schedule, $dates);
+		$this->saveRecipients($schedule, $recipients);
+		return $this->serialize($schedule, $dates, $recipients);
 	}
 
 	/**
@@ -189,6 +198,7 @@ class OneTimeService {
 	public function update(string $userId, int $id, array $input): array {
 		[$row, $schedule] = $this->find($userId, $id);
 		[$draft, $dates] = $this->parse($userId, $input, $schedule);
+		$recipients = $this->recipients->parse($input['cc'] ?? null, $input['bcc'] ?? null);
 
 		// Dates first: if the Calendar update fails, the next page load puts this window in place
 		$row->setTimezone($dates->timezone->getName());
@@ -196,7 +206,9 @@ class OneTimeService {
 		$this->mapper->update($row);
 		unset($this->datesByToken[$schedule->token]);
 
-		return $this->serialize($this->calendar->updateSchedule($schedule, $draft), $dates);
+		$updated = $this->calendar->updateSchedule($schedule, $draft);
+		$this->saveRecipients($updated, $recipients);
+		return $this->serialize($updated, $dates, $recipients);
 	}
 
 	/**
@@ -209,6 +221,20 @@ class OneTimeService {
 		$this->calendar->deleteSchedule($schedule);
 		$this->mapper->delete($row);
 		unset($this->datesByToken[$schedule->token]);
+		$this->recipients->deleteForToken($schedule->token);
+	}
+
+	/**
+	 * @param array{cc: list<string>, bcc: list<string>} $recipients
+	 * @throws TemporaryFailureException
+	 */
+	private function saveRecipients(Schedule $schedule, array $recipients): void {
+		try {
+			$this->recipients->save($schedule, $recipients);
+		} catch (\Throwable $e) {
+			$this->logger->error('Quick Booking saved schedule ' . $schedule->id . ' but could not store its CC/BCC addresses', ['app' => Application::APP_ID, 'exception' => $e]);
+			throw new TemporaryFailureException('Could not store the CC/BCC addresses', 0, $e);
+		}
 	}
 
 	public function deleteForUser(string $userId): void {
@@ -371,9 +397,10 @@ class OneTimeService {
 	}
 
 	/**
+	 * @param array{cc: list<string>, bcc: list<string>}|null $recipients
 	 * @return array<string, mixed>
 	 */
-	private function serialize(Schedule $schedule, OneTimeDates $dates): array {
+	private function serialize(Schedule $schedule, OneTimeDates $dates, ?array $recipients): array {
 		return [
 			'id' => $schedule->id,
 			'token' => $schedule->token,
@@ -392,6 +419,8 @@ class OneTimeService {
 			'createTalkRoom' => $schedule->createTalkRoom,
 			'timezone' => $dates->timezone->getName(),
 			'days' => $dates->days,
+			'cc' => $recipients['cc'] ?? [],
+			'bcc' => $recipients['bcc'] ?? [],
 			// The Calendar's own link: shared as usual, Quick Booking takes it over while it works
 			'bookingUrl' => $this->urlGenerator->linkToRouteAbsolute(ContractCheck::FALLBACK_ROUTE, ['token' => $schedule->token]),
 		];

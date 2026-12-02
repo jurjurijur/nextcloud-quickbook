@@ -2,6 +2,17 @@
 
 The Nextcloud App Store shows the section of the released version.
 
+## 0.7.0 – 2026-12-02
+
+### Added
+
+- CC and BCC for the booking confirmation email: the Calendar's "Create appointment
+  schedule" form and the one-time appointment schedule form have a new "Booking
+  confirmation email" section. The addresses entered there receive a copy of the
+  confirmation email sent to the person who books (CC visible to that person, BCC
+  not). They are never shown on the booking page. Also works on the Calendar's own
+  booking page.
+
 ## 0.6.4 – 2026-12-01
 
 ### Changed
